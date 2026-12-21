@@ -1,29 +1,16 @@
 # Fion — Portfolio
 
-Plain HTML / CSS / JS. No build step, no npm required — this was the right call for
-a portfolio going to GitHub Pages, since GitHub Pages can serve these files directly.
+Vite + TypeScript multi-page site. The About page is React + Tailwind + shadcn/ui; other pages are
+HTML with typed TS modules. `npm run dev` to work, `npm run build` -> `dist/`.
+Deploys via `.github/workflows/deploy.yml` (set repo Settings > Pages > Source to **GitHub Actions**).
 
-## File structure
-
-```
-index.html              home page
-about.html               about page
-projects/
-  66-days.html            case study
-  pip.html                 case study (EV charging)
-css/style.css             design tokens + all styles
-js/
-  partials.js              shared header/footer + mobile nav (edit once, updates everywhere)
-  projects-data.js         project list that renders the homepage cards
-  about-data.js            work experience + education lists on the about page
-assets/images/             cropped images pulled from your Figma screenshots
-```
+Static files (images, resume PDF, CNAME, logos) live in `public/`.
 
 ## Editing content
 
-- **Add/remove/reorder a project** → edit the `PROJECTS` array in `js/projects-data.js`. The homepage card list re-renders automatically.
-- **Add/edit a job or education entry** → edit `EXPERIENCE` / `EDUCATION` in `js/about-data.js`.
-- **Change nav or footer/contact info** → edit `js/partials.js` once; every page picks it up.
+- **Add/remove/reorder a project** → edit the `PROJECTS` array in `src/projects-data.ts`. The homepage card list re-renders automatically.
+- **Add/edit a job or education entry** → edit `EXPERIENCE` / `EDUCATION` in `src/about/data.ts`.
+- **Change nav or footer/contact info** → edit `src/partials.ts` once; every page picks it up.
 - **Swap an image** → drop a new file into `assets/images/` and update the path.
 - **Resume download**: add your actual PDF as `assets/Fion-Resume.pdf` (the button on the about page already points there).
 - Several sections still use dashed placeholder boxes (sketches, moodboards, process shots) — export those from Figma and swap them in the same way as other images.
@@ -78,3 +65,5 @@ Then visit `http://localhost:8000`.
 - Desktop: > 1024px — full layout as designed
 - Tablet: 720–1024px — hero stacks, project cards stay side-by-side, grids condense
 - Mobile: < 720px — nav becomes a hamburger menu, project cards and photo grids stack fully
+
+- **Company logos**: drop `htx.svg`, `govtech.svg`, `sutd.svg`, `chalmers.svg`, `sota.svg`, `smu.svg` into `public/assets/logos/`. Until then a monogram shows.

@@ -24,7 +24,7 @@
 //    in the page background colour are painted around each block of text,
 //    limiting how much of ALL the pages behind it combined can show (10% behind
 //    normal text, 22% behind the big transition headline). Vivid elsewhere.
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js';   // minified build (~half the size)
+import * as THREE from 'three';   // minified build (~half the size)
 
 // Add / reorder pages here. Images live in assets/images/orbit/
 // (small WebP copies, ~720px max, so the hero stays light).
@@ -337,7 +337,7 @@ function init() {
     pageScale = THREE.MathUtils.clamp(heroAspect * 0.85, 0.62, 1);
     activeCount = w < 720 ? 8 : PAGES.length;
     pages.forEach((m, i) => { m.userData.active = i < activeCount; });
-    Object.values(cards).forEach(c => { c.radius = parseFloat(getComputedStyle(c.media).borderTopLeftRadius) || 28; });
+    (Object.values(cards) as any[]).forEach((c: any) => { c.radius = parseFloat(getComputedStyle(c.media).borderTopLeftRadius) || 28; });
     measureText();
   }
 
@@ -712,7 +712,7 @@ function init() {
     }
     if (hovered && lastEvent) {
       const rect = hero.getBoundingClientRect();
-      label.style.transform = `translate(${lastEvent.clientX - rect.left + 16}px, ${lastEvent.clientY - rect.top + 18}px)`;
+      (label as HTMLElement).style.transform = `translate(${lastEvent.clientX - rect.left + 16}px, ${lastEvent.clientY - rect.top + 18}px)`;
     }
   }
 
@@ -739,7 +739,7 @@ function init() {
     const next = visible.size > 0;
     if (next === running) return;
     running = next;
-    canvas.style.visibility = running ? '' : 'hidden';
+    (canvas as HTMLElement).style.visibility = running ? '' : 'hidden';
     if (running) { clock.getDelta(); requestAnimationFrame(frame); }
     else releaseCards();          // never leave a card image hidden off-screen
   });

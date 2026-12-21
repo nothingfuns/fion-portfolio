@@ -1,3 +1,4 @@
+export {};
 // Add / edit / reorder projects here — the homepage renders
 // this list automatically, nothing else needs to change.
 const PROJECTS = [

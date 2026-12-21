@@ -1,0 +1,76 @@
+/* Tailwind + shadcn tokens mapped onto the site's existing variables (css/style.css).
+   No preflight: the legacy stylesheet already owns the base reset. */
+@layer legacy, base, theme, utilities;
+/* legacy sheet sits in a lower layer so utilities beat its element selectors (button, img, h3...) */
+@import "../../css/style.css" layer(legacy);
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@layer base {
+  /* the legacy sheet styles bare <button>s; neutralise so shadcn utilities start clean */
+  #about-root button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+  #about-root :is(h1,h3) { margin: 0; }
+}
+
+@theme {
+  --color-butter: #ffd966;
+  --color-peri: #8c9bff;
+  --color-mint: #8fe3b5;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--bg-alt);
+  --color-card-foreground: var(--text);
+  --color-muted-foreground: var(--text-dim);
+  --color-faint: var(--text-faint);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--bg);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --font-heading: var(--font-display);
+}
+
+@keyframes wiggle { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-4deg) } 75% { transform: rotate(4deg) } }
+@keyframes brush { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+.brush-path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: brush .5s var(--ease) both; }
+.chip-wiggle:hover, .chip-wiggle:focus-visible { animation: wiggle .4s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .brush-path { animation: none !important; } }
+
+@keyframes acc-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
+@keyframes acc-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
+@media (prefers-reduced-motion: reduce) { [data-state] { animation: none !important; } }
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop-in { from { opacity: 0; scale: .92 } to { opacity: 1; scale: 1 } }
+/* washi tape: translucent strip with torn ends */
+.tape {
+  position: absolute; height: 1.5rem; width: 5rem;
+  background: rgba(190, 186, 180, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%);
+}
+
+/* paper card with a folded top-right corner */
+.dog-ear { position: relative; clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%); }
+.dog-ear::after {
+  content: ''; position: absolute; top: 0; right: 0; width: 24px; height: 24px; pointer-events: none;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.16) 50%, transparent 50%);
+}
+
+@keyframes marquee { to { transform: translateX(-50%) } }
+@keyframes blink { 50% { opacity: 0 } }
+.type-cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: text-bottom; background: var(--color-butter); animation: blink 1s steps(1) infinite; }
+
+/* solid marker strokes, drawn in after the typing finishes */
+.mark { padding: 0 .22em; margin: 0 -.12em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  background-image: linear-gradient(var(--m), var(--m)); background-repeat: no-repeat; background-size: 0% 100%;
+  transition: background-size .6s var(--ease), color .2s .35s; }
+.mark.on { background-size: 100% 100%; color: #1a1214; }
+.mark-butter { --m: var(--color-butter); } .mark-mint { --m: var(--color-mint); } .mark-peri { --m: var(--color-peri); }
+@media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
+
+/* paper grain over the whole page */
+.grain { position: fixed; inset: 0; z-index: 5; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

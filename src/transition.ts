@@ -1,3 +1,4 @@
+export {};
 // Page transition: a sheet of paper flies across the screen, left → right,
 // adapted from the "Paper Loop" prototype. The paper bends, ripples and flips
 // in 3D (drawn on a 2D canvas) while a dark overlay swipes across behind it.
@@ -303,7 +304,7 @@
 
   // Play the flight from `from` to `to` (ms of flight time) in real time.
   let raf = 0;
-  function play(from, to, done) {
+  function play(from, to, done?) {
     cancelAnimationFrame(raf);
     const t0 = performance.now();
     const step = now => {
@@ -373,7 +374,7 @@
   // ---------- Leaving ----------
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest('a[href]');
+    const a = (e.target as Element).closest('a[href]') as HTMLAnchorElement;
     if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;

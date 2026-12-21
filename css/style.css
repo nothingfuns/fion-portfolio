@@ -1382,7 +1382,7 @@ h3.h4 { font-size: 1em; }
   .orbit-heading .accent-line {
     /* Coral gradient-map of Fion's watercolour. Every tone sits between
        #f99094 and #ffd0c2 — 8:1 or better on --bg. */
-    background: url('../assets/images/hero/ink-coral.webp') 0% 30% / 180% auto;
+    background: url('/assets/images/hero/ink-coral.webp') 0% 30% / 180% auto;
     -webkit-background-clip: text;
             background-clip: text;
     color: transparent;
@@ -1628,3 +1628,107 @@ html.wipe-reveal::before  { visibility: visible; animation: overlay-out 0.4s cub
   .orbit-copy { transition: none; }
 }
 
+
+/* ---------- Landing hero: hybrid style (matches the About page) ----------
+   "Make Sense" becomes a tilted solid coral block (replaces the ink-wash text and
+   brush underline); tags become small solid strips; two words get a butter marker. */
+.orbit-heading .accent-line {
+  background: var(--accent);
+  -webkit-background-clip: border-box;
+          background-clip: border-box;
+  color: #1a1214;
+  animation: none;
+  -webkit-mask-image: none;
+          mask-image: none;
+  transform: rotate(-2deg);
+  padding: 0 0.22em 0.1em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.ms-brush { display: none; }
+.orbit-copy .tag-row { gap: 8px; }
+.orbit-copy .tag { border: 0; border-radius: 3px; padding: 4px 11px; font-size: 0.74rem; color: #1a1214; }
+.orbit-copy .tag-butter { background: #ffd966; }
+.orbit-copy .tag-peri { background: #8c9bff; }
+.orbit-copy .tag-mint { background: #8fe3b5; }
+.hero-copy .hl {
+  color: #1a1214; padding: 0 .22em; margin: 0 -.12em; border-radius: 3px; text-shadow: none;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  background: linear-gradient(#ffd966, #ffd966) no-repeat 0 0 / 100% 100%;
+  transition: background-size .6s var(--ease), color .2s .35s;
+}
+/* while typing: no marker yet, it draws in when the line is finished (same as About) */
+.hero-copy.typing .hl { background-size: 0% 100%; color: inherit; }
+.type-cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: 2px; vertical-align: text-bottom; background: #ffd966; animation: type-blink 1s steps(1) infinite; }
+@keyframes type-blink { 50% { opacity: 0; } }
+
+/* ---------- Site-wide: soft scrapbook style (matches Home + About) ----------
+   Dark base, solid paper-like pieces, no outlines. Coral = page-title block and key
+   buttons only; butter / periwinkle / mint are small accents. */
+:root { --butter: #ffd966; --peri: #8c9bff; --mint: #8fe3b5; --card: #222226; }
+
+/* Page titles: the accent word becomes a tilted coral block */
+.case-title .accent-text {
+  display: inline-block;
+  background: var(--accent);
+  color: #1a1214;
+  padding: 0 0.2em 0.06em;
+  font-weight: 800;
+  transform: rotate(-2deg);
+}
+
+/* Secondary buttons: solid, no outline */
+.btn-outline { background: var(--card); border-color: transparent; color: var(--text); }
+.btn-outline:hover { background: var(--butter); border-color: transparent; color: #1a1214; }
+.btn-outline.disabled { background: transparent; }
+
+/* Projects list: paper-white frames, alternating tilt, straighten on hover */
+.project-media { border: 0; border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.4); transition: transform .35s var(--ease); }
+.project-card .project-media:not(.placeholder) { border: 8px solid #f4f3ef; border-bottom-width: 14px; }
+.project-card:nth-child(odd)  .project-media { transform: rotate(-2deg); }
+.project-card:nth-child(even) .project-media { transform: rotate(2deg); }
+.project-card:hover .project-media, .project-card:focus-within .project-media { transform: rotate(0); }
+.project-media.placeholder { background: var(--card); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .project-card .project-media { transform: none !important; transition: none; } }
+
+/* Contact cards: solid, small colour sticker per channel */
+.connect-card { background: var(--card); background-image: none; border: 0; border-radius: 6px; }
+.connect-card:hover { border: 0; box-shadow: 0 16px 28px rgba(0,0,0,.4); }
+.grid-overlay { display: none; }
+.card-icon { border: 0; border-radius: 4px; background: var(--butter); color: #1a1214; }
+.connect-card:nth-of-type(2) .card-icon { background: var(--peri); }
+.connect-card:hover .card-icon { background: var(--mint); }
+.card-label { color: var(--text-dim); }
+.card-btn { border: 0; background: var(--bg); }
+.connect-card:hover .card-btn { background: var(--accent); color: #1a1214; border: 0; }
+
+/* Case studies: solid cards, no outlines, quieter labels */
+.meta-grid, .pair-card, .trio-card, .trio-card-pink, .trio-card-pink-light, .quote-block,
+.outcome-item, .iteration-block, .img-row img, .iteration-col img { border: 0; }
+.meta-grid { background: none; gap: 12px; overflow: visible; }
+.meta-item, .pair-card, .trio-card, .trio-card-pink, .trio-card-pink-light, .outcome-item, .iteration-block { background: var(--card); border-radius: 6px; }
+.meta-item:nth-child(4n+1) .meta-label { color: var(--butter); }
+.meta-item:nth-child(4n+2) .meta-label { color: var(--peri); }
+.meta-item:nth-child(4n+3) .meta-label { color: var(--mint); }
+.meta-item:nth-child(4n+1) .icon { stroke: var(--butter); }
+.meta-item:nth-child(4n+2) .icon { stroke: var(--peri); }
+.meta-item:nth-child(4n+3) .icon { stroke: var(--mint); }
+.case-section { border-top: 0; }
+.case-section-title { color: var(--text); }
+.case-section-title::after { content: ""; display: block; width: 64px; height: 6px; margin: 12px auto 0; background: var(--butter); transform: rotate(-1.5deg); }
+.problem-label, .scenario-label, .outcome-num, .iteration-num, .iteration-col-label.solution { color: var(--butter); }
+.trio-grid-accent-first .trio-card:first-child :is(h4, h3.h4), .trio-card-pink :is(h4, h3.h4), .trio-card-pink-light :is(h4, h3.h4) { color: var(--text); }
+.callout { border-left: 0; background: var(--card); border-radius: 6px; }
+.callout-label { color: #1a1214; background: var(--butter); display: inline-block; padding: 2px 8px; border-radius: 3px; transform: rotate(-2deg); }
+.quote-block { background: var(--card); border-radius: 6px; }
+.quote-block p.quote { color: var(--text); }
+.timeline-card { background: var(--card); border: 0; border-radius: 6px; }
+.timeline-dates { color: var(--text-dim); }
+.meta-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.timeline-card :is(.quote, em), .timeline-card .timeline-quote { color: var(--butter); }
+
+/* Project images: offset solid colour box behind instead of a white frame */
+.project-card .project-media:not(.placeholder) { border: 0; border-radius: 4px; box-shadow: 12px 12px 0 var(--accent); }
+.project-card:nth-child(4n+2) .project-media:not(.placeholder) { box-shadow: 12px 12px 0 var(--butter); }
+.project-card:nth-child(4n+3) .project-media:not(.placeholder) { box-shadow: 12px 12px 0 var(--peri); }
+.project-card:nth-child(4n+4) .project-media:not(.placeholder) { box-shadow: 12px 12px 0 var(--mint); }

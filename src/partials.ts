@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // Tapping outside the header closes it too.
     document.addEventListener('click', e => {
-      if (links.classList.contains('open') && !e.target.closest('#site-header')) setOpen(false);
+      if (links.classList.contains('open') && !(e.target as Element).closest('#site-header')) setOpen(false);
     });
   }
 
@@ -111,8 +111,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const x = target.offsetLeft + label.offsetLeft;
       const y = target.offsetTop + label.offsetTop + label.offsetHeight + 2;
       if (instant) ink.classList.add('no-glide');
-      ink.style.width = `${label.offsetWidth}px`;
-      ink.style.transform = `translate(${x}px, ${y}px)`;
+      (ink as HTMLElement).style.width = `${label.offsetWidth}px`;
+      (ink as HTMLElement).style.transform = `translate(${x}px, ${y}px)`;
       ink.classList.add('is-on');
       if (instant) requestAnimationFrame(() => requestAnimationFrame(() => ink.classList.remove('no-glide')));
     };
