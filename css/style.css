@@ -1599,8 +1599,7 @@ html::before {
   z-index: 9999;
   pointer-events: none;
   visibility: hidden;
-  background: #0d0d0f;                              /* plain dark, a shade darker than the page */
-  box-shadow: 0 0 90px 30px rgba(0, 0, 0, 0.6);   /* soft shadow on its moving edge */
+  background: #8fe3b5;                              /* mint: the top sheet of the colour swipe (src/transition.ts) */
   transform: translateX(-100%);
 }
 html.wipe-cover::before   { visibility: visible; animation: overlay-in 0.36s cubic-bezier(0.6, 0, 0.3, 1) both; }
@@ -1610,6 +1609,8 @@ html.wipe-reveal::before  { visibility: visible; animation: overlay-out 0.4s cub
 @keyframes overlay-in  { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes overlay-out { from { transform: none; } to { transform: translateX(100%); } }
 
+.swipe { position: fixed; inset: 0; z-index: 10000; pointer-events: none; overflow: hidden; }
+.swipe i { position: absolute; inset: 0; will-change: transform; }
 .page-paper {
   position: fixed;
   inset: 0;
@@ -1624,6 +1625,7 @@ html.wipe-reveal::before  { visibility: visible; animation: overlay-out 0.4s cub
   .nav-links, .nav-links a, .nav-ink, .nav-doodle path, .nav-toggle span, .nav-backdrop { transition: none !important; }
   /* plain page loads: the script skips the wipe; never show the sheets */
   html::before,
+  .swipe,
   .page-paper { display: none; }
   .orbit-copy { transition: none; }
 }
@@ -1929,3 +1931,80 @@ html.js-reveal .fd .reveal:not(.is-in) .mark { background-size: 0% 100%; color: 
 @keyframes lbin { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 760px) { .fd .zoom.crop img { aspect-ratio: 4 / 4; } }
 .fd .case-section-title::after { background: var(--fdpink); }
+
+
+/* ---------- Home hero: 2x2 scrapbook spread (orbit paused) ----------
+   headline | FirstDate + 66 Days
+   greeting + button | Robot + note. Images overlap into the text cells; text never sits on a photo. */
+.orbit-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head a" "copy b"; column-gap: 40px; align-items: start; justify-items: stretch; max-width: 1180px; margin: 0 auto; min-height: 0; padding: 48px var(--gutter) 72px; overflow: visible; }
+.orbit-copy { display: contents; }
+.orbit-copy::before { display: none; }
+.orbit-heading { grid-area: head; align-self: end; margin: 0; padding-bottom: 28px; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.14; text-align: left; text-shadow: none; }
+.hero-copy-cell { grid-area: copy; align-self: start; padding-top: 12px; text-align: left; }
+.hero-copy-cell .hero-copy { margin: 0; max-width: 28ch; text-shadow: none; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.05rem, 1.7vw, 1.35rem); line-height: 1.5; color: var(--text-dim); }
+.hero-copy-cell .hero-copy .hl { background: none; padding: 0; margin: 0; color: var(--text); font-weight: 600; }
+.hero-copy-cell .hero-actions { justify-content: flex-start; margin-top: 32px; }
+/* "Make Sense": gradient block whose colours follow the role word (src/typing.ts sets data-role) */
+@property --g1 { syntax: '<color>'; inherits: true; initial-value: #f99094; }
+@property --g2 { syntax: '<color>'; inherits: true; initial-value: #ffb199; }
+.orbit-heading { --g1: #f99094; --g2: #ffb199; transition: --g1 0.9s ease, --g2 0.9s ease; }
+.orbit-heading[data-role="1"] { --g1: #ffd966; --g2: #ffe9a0; }
+.orbit-heading[data-role="2"] { --g1: #8fe3b5; --g2: #c3f2d8; }
+.orbit-heading .accent-line { background: linear-gradient(105deg, var(--g1), var(--g2)); }
+.role.editing::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: text-bottom; background: var(--text); animation: type-blink 1s steps(1) infinite; }
+
+.hero-stack { display: contents; perspective: 900px; }
+.hs-a, .hs-b { position: relative; z-index: 1; }
+.hs-a { grid-area: a; height: 340px; }
+.hs-b { grid-area: b; height: 330px; margin-top: -30px; }
+.hs-card { --depth: 1; position: absolute; top: var(--top); left: var(--left); z-index: var(--z); width: 270px; max-width: 62%; padding: 8px 8px 0; background: #f4f3ef; border-radius: 4px; color: #1a1214; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+  transform: translate(calc(var(--mx, 0) * var(--depth) * 16px + var(--fan, 0) * var(--fx, 0px)), calc(var(--my, 0) * var(--depth) * 10px + var(--fan, 0) * var(--fy, 0px))) rotateX(calc(var(--my, 0) * var(--depth) * -5deg)) rotateY(calc(var(--mx, 0) * var(--depth) * 6deg)) rotate(calc(var(--r) + var(--fan, 0) * var(--fr, 0deg)));
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  animation: hs-deal 0.8s var(--ease) var(--d) backwards, hs-float var(--fl, 8s) ease-in-out calc(var(--d) + 0.8s) infinite alternate; }
+.hs-card.c2 { --left: -2%; --top: 4px; }
+.hs-card.c3 { --left: 36%; --top: 70px; }
+.hs-card.c1 { --left: 6%; --top: 40px; }
+.hs-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 2px; }
+.hs-card b { display: block; padding: 10px 6px 12px; text-align: center; font: 700 0.9rem var(--font-display); }
+.hs-card .tape, .hs-note .tape { position: absolute; top: -12px; left: 50%; width: 74px; height: 22px; margin-left: -37px; background: rgba(218, 211, 196, 0.85); transform: rotate(-3deg); }
+.hs-card.c2 .tape { transform: rotate(4deg); }
+.hs-card:hover, .hs-card:focus-visible { z-index: 9; transform: rotate(0) translateY(-8px) scale(1.03); box-shadow: 0 30px 50px rgba(0, 0, 0, 0.55); animation-play-state: running, paused; }
+.hs-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hs-note { position: absolute; right: 0; top: 120px; z-index: 2; width: 220px; padding: 20px 20px 18px; background: #2c2c31; border-radius: 3px; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45); color: var(--text-dim); font-size: 0.92rem; text-align: left; transform: rotate(4deg); animation: hs-deal 0.8s var(--ease) 0.7s backwards; }
+.hs-note p { margin: 8px 0 0; }
+.hs-hi { display: inline-block; padding: 2px 8px; border-radius: 3px; background: var(--butter); color: #1a1214; font: 700 0.8rem var(--font-display); transform: rotate(-2deg); }
+@keyframes hs-deal { from { opacity: 0; translate: 0 -60px; } }
+@keyframes hs-float { from { translate: 0 0; } to { translate: 0 10px; } }
+@media (max-width: 759px) {
+  .orbit-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "copy" "a" "b"; padding-top: 32px; }
+  .orbit-heading { font-size: clamp(2.1rem, 9vw, 3rem); padding-bottom: 20px; }
+  .hs-a { height: 250px; margin-top: 36px; }
+  .hs-b { height: 250px; margin-top: 8px; }
+  .hs-card { width: 52%; max-width: none; padding: 5px 5px 0; }
+  .hs-card b { padding: 6px 4px 8px; font-size: 0.76rem; }
+  .hs-card.c2 { --left: 0; --top: 4px; }
+  .hs-card.c3 { --left: 42%; --top: 44px; }
+  .hs-card.c1 { --left: 0; --top: 20px; }
+  .hs-card .tape, .hs-note .tape { width: 54px; height: 17px; margin-left: -27px; top: -8px; }
+  .hs-note { width: 50%; top: 70px; padding: 16px 14px; }
+}
+
+/* ---------- Projects drop in as they scroll into view (src/projects-data.ts) ---------- */
+html.js-drop .project-card .project-media { translate: 0 -70px; opacity: 0;
+  transition: translate 0.85s cubic-bezier(0.34, 1.45, 0.5, 1) var(--dl, 0s), opacity 0.4s ease var(--dl, 0s), transform 0.35s var(--ease), box-shadow 0.6s ease calc(var(--dl, 0s) + 0.5s); }
+html.js-drop .project-card:not(.is-in) .project-media:not(.placeholder) { box-shadow: 0 0 0 transparent; }
+html.js-drop .project-card.is-in .project-media { translate: 0 0; opacity: 1; }
+html.js-drop .project-card > div:not(.project-media) { opacity: 0; translate: 0 18px; transition: opacity 0.6s ease calc(var(--dl, 0s) + 0.3s), translate 0.6s var(--ease) calc(var(--dl, 0s) + 0.3s); }
+html.js-drop .project-card.is-in > div:not(.project-media) { opacity: 1; translate: 0 0; }
+html.js-drop .flow-stage:not(.is-in) :is(.flow-eyebrow, .flow-title) { opacity: 0; translate: 0 -40px; }
+html.js-drop .flow-eyebrow, html.js-drop .flow-title { transition: opacity 0.5s ease, translate 0.8s cubic-bezier(0.34, 1.45, 0.5, 1); }
+html.js-drop .flow-title { transition-delay: 0.12s; }
+
+/* small pause control for the changing job title (src/typing.ts) */
+.role-pause { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: 6px; border: 0; border-radius: 50%; background: transparent; color: var(--text-faint); cursor: pointer; transition: color 0.2s var(--ease); }
+.role-pause:hover, .role-pause:focus-visible { color: var(--text); }
+.role-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.role-pause svg { width: 16px; height: 16px; fill: currentColor; }
+.role-pause .ic-play, .role-pause[aria-pressed="true"] .ic-pause { display: none; }
+.role-pause[aria-pressed="true"] .ic-play { display: block; }
+.role-pause[hidden] { display: none; }

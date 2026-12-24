@@ -24,13 +24,15 @@
        Everything except the copy is decorative — the same projects are
        listed as normal links in the section below. -->
   <section class="orbit-hero" id="orbit-hero">
+    <!-- orbit animation paused (see src/orbit.ts):
     <canvas class="orbit-canvas" aria-hidden="true"></canvas>
+    -->
     <div class="orbit-copy">
-      <div class="tag-row">
+      <!-- <div class="tag-row">
         <span class="tag tag-butter">UI/UX</span>
         <span class="tag tag-peri">Product Design</span>
         <span class="tag tag-mint">Graphic Design</span>
-      </div>
+      </div> -->
       <h1 class="orbit-heading">
         Building Designs That
         <span class="ms-line">
@@ -58,13 +60,33 @@
           </span>
         </span>
       </h1>
-      <p class="hero-copy">
-        I'm a designer who is interested in making products <mark class="hl">intuitive</mark>, <mark class="hl">accessible</mark> and aesthetically pleasing in a way that integrates seamlessly into your everyday routine.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="contact.html">Let's Talk!</a>
+      <div class="hero-copy-cell">
+        <p class="hero-copy">Welcome to my little snippets of life as a <mark class="hl role">product designer</mark>.</p>
+        <!-- previous long subtext:
+        I'm a designer who is interested in making products intuitive, accessible and aesthetically pleasing in a way that integrates seamlessly into your everyday routine. -->
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="contact.html">Let's Talk!</a>
+            <button type="button" class="role-pause" aria-pressed="false" aria-label="Pause the changing job title" hidden>
+              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5v14l12-7z"/></svg>
+            </button>
+  
       </div>
     </div>
+    </div>
+    <div class="hero-stack" aria-label="Selected projects">
+      <div class="hs-a">
+        <a class="hs-card c2" href="projects/66-days.html" style="--r:3deg; --z:1; --d:.4s; --depth:.8; --fx:0px; --fy:-14px; --fr:2deg; --fl:7s"><span class="tape" aria-hidden="true"></span><img src="assets/images/orbit/thumb-66days.webp" alt="" width="720" height="540"><b>66 Days</b></a>
+        <a class="hs-card c3" href="projects/firstdate.html" style="--r:-3deg; --z:2; --d:.5s; --depth:1.1; --fx:22px; --fy:6px; --fr:-2deg; --fl:9s"><span class="tape" aria-hidden="true"></span><img src="assets/images/web/hero-firstdate.webp" alt="" width="720" height="540"><b>FirstDate</b></a>
+      </div>
+      <div class="hs-b">
+        <a class="hs-card c1" href="projects/pip.html" style="--r:-6deg; --z:1; --d:.3s; --depth:.6; --fx:-22px; --fy:8px; --fr:-2deg; --fl:8s"><span class="tape" aria-hidden="true"></span><img src="assets/images/orbit/thumb-ev.webp" alt="" width="720" height="540"><b>EV charging</b></a>
+        <div class="hs-note"><span class="tape" aria-hidden="true"></span><span class="hs-hi">Hi!</span><p>I'm Fion. Pull up a chair and look around.</p></div>
+      </div>
+      <!-- Hero cards removed from the desk:
+      Robot (projects/robotic-mediator.html, assets/images/orbit/thumb-flowerRobot.webp) -->
+    </div>
+    <!-- orbit animation paused (see src/orbit.ts):
     <div class="orbit-label" aria-hidden="true"></div>
     <p class="orbit-hint" aria-hidden="true">
       <span class="hint-pointer">Scroll to spin · click a page to open it</span>
@@ -75,10 +97,11 @@
       <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5v14l12-7z"/></svg>
       <span class="orbit-pause-text">Pause motion</span>
     </button>
+    -->
   </section>
-  <!-- Opening deal (js/orbit.js): once per session, skipped when motion is
+  <!-- Opening deal (js/orbit.js), paused with the orbit: once per session, skipped when motion is
        paused or reduced. Runs here, before first paint, so the headline
-       doesn't flash before it fades in; a timer guarantees it's revealed. -->
+       doesn't flash before it fades in; a timer guarantees it's revealed.
   <script>
     (function () {
       try {
@@ -92,6 +115,7 @@
       } catch (e) { /* storage blocked: just skip the intro */ }
     })();
   </script>
+  -->
 
   <!-- Transition: words only. It holds on screen while scrolling gathers the
        orbiting pages into three project piles peeking out from behind the
@@ -140,6 +164,7 @@
 <script type="module" src="/src/projects-data.ts"></script>
 <script type="module" src="/src/hero.ts"></script>
 <script type="module" src="/src/typing.ts"></script>
-<script type="module" src="/src/orbit.ts"></script>
+<script type="module" src="/src/hero-stack.ts"></script>
+<!-- <script type="module" src="/src/orbit.ts"></script> -->
 </body>
 </html>

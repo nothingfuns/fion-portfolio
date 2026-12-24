@@ -69,4 +69,18 @@ function renderProjects() {
   `).join('');
 }
 
-document.addEventListener('DOMContentLoaded', renderProjects);
+// Cards (and the "Selected Work" heading) drop in each time they scroll into view.
+function dropIn() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const items = [...document.querySelectorAll<HTMLElement>('.project-card, #flow-stage')];
+  if (!items.length) return;
+  document.documentElement.classList.add('js-drop');
+  // in at 20% visible, reset once fully off screen, so it drops in again scrolling either way
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.intersectionRatio >= 0.2) e.target.classList.add('is-in');
+    else if (!e.isIntersecting) e.target.classList.remove('is-in');
+  }), { threshold: [0, 0.2] });
+  items.forEach((el, i) => { el.style.setProperty('--dl', `${(i % 2) * 0.08}s`); io.observe(el); });
+}
+
+document.addEventListener('DOMContentLoaded', () => { renderProjects(); dropIn(); });

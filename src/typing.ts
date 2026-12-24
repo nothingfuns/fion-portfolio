@@ -39,9 +39,46 @@ if (p && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     i = total; render();
     p.classList.remove('typing');
     setTimeout(() => cursor.remove(), 2500);
+    startRoles();
   };
   const tick = () => { i++; render(); i < total ? (timer = window.setTimeout(tick, SPEED)) : finish(); };
 
   p.addEventListener('click', () => i < total && finish());
   timer = window.setTimeout(tick, 500 + 400); // 500ms like About, plus a beat for the headline
+}
+
+// After the greeting is typed, the role word retypes itself and tints "Make Sense" to match.
+const ROLES = ['product designer', 'UI/UX designer', 'graphic designer'];
+function startRoles() {
+  const role = document.querySelector<HTMLElement>('.role');
+  const heading = document.querySelector<HTMLElement>('.orbit-heading');
+  if (!role || !heading) return;
+  const text = [...role.childNodes].find(n => n.nodeType === 3) as Text | undefined;
+  if (!text) return;
+  let k = 0;
+  const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
+  // Keeps going; holds still while the reader hovers or focuses the greeting + button, and when the tab is hidden
+  const cell = role.closest<HTMLElement>('.hero-copy-cell');
+  const btn = document.querySelector<HTMLButtonElement>('.role-pause');
+  let off = false;
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      off = !off;
+      btn.setAttribute('aria-pressed', String(off));
+      btn.setAttribute('aria-label', off ? 'Resume the changing job title' : 'Pause the changing job title');
+    });
+  }
+  const idle = async () => { while (off || document.hidden || cell?.matches(':hover') || cell?.contains(document.activeElement)) await wait(500); };
+  (async () => {
+    for (;;) {
+      await wait(2500); await idle();
+      role.classList.add('editing');
+      for (let n = text.data.length; n > 0; n--) { text.data = text.data.slice(0, n - 1); await wait(35); }
+      k = (k + 1) % ROLES.length;
+      heading.dataset.role = String(k);
+      for (let n = 1; n <= ROLES[k].length; n++) { text.data = ROLES[k].slice(0, n); await wait(70); }
+      role.classList.remove('editing');
+    }
+  })();
 }

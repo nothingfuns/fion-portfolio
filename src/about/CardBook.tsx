@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Accordion, AccordionContent, AccordionHeader, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import type { Entry } from './data';
 const PLATES = ['var(--accent)', 'var(--color-butter)', 'var(--color-peri)', 'var(--color-mint)'];
@@ -37,6 +38,7 @@ const Body = ({ e, ink }: { e: Entry; ink?: boolean }) => (
         </li>
       ))}
     </ul>
+    {e.link && <Button asChild className="mt-5"><a href={e.link.href}>{e.link.label}</a></Button>}
     {e.tags && <p className={`mt-4 text-sm ${ink ? 'text-[#4a4548]' : 'text-faint'}`}>{e.tags.join(' · ')}</p>}
   </div>
 );

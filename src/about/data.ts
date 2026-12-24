@@ -9,6 +9,8 @@ export interface Entry {
   title: string;
   bullets: string[];
   tags?: string[];
+  /** Optional button under the bullets, e.g. to a case study. */
+  link?: { href: string; label: string };
 }
 
 export const WORK: Entry[] = [
@@ -22,6 +24,7 @@ export const WORK: Entry[] = [
       'Enforced WCAG accessibility compliance across the interface, systematically auditing color contrast ratios and interactive patterns (e.g., keyboard-navigable accordions).',
       'Conducted QA desk checks alongside developers, resolving visual and functional discrepancies between Figma specifications and the staging environment prior to release.',
     ],
+    link: { href: 'projects/firstdate.html', label: 'Read the case study' },
   },
   {
     id: 'git', org: 'GovTech Girls-In-Tech Program', place: 'Singapore',
