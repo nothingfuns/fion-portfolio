@@ -1999,12 +1999,3 @@ html.js-drop .project-card.is-in > div:not(.project-media) { opacity: 1; transla
 html.js-drop .flow-stage:not(.is-in) :is(.flow-eyebrow, .flow-title) { opacity: 0; translate: 0 -40px; }
 html.js-drop .flow-eyebrow, html.js-drop .flow-title { transition: opacity 0.5s ease, translate 0.8s cubic-bezier(0.34, 1.45, 0.5, 1); }
 html.js-drop .flow-title { transition-delay: 0.12s; }
-
-/* small pause control for the changing job title (src/typing.ts) */
-.role-pause { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-left: 6px; border: 0; border-radius: 50%; background: transparent; color: var(--text-faint); cursor: pointer; transition: color 0.2s var(--ease); }
-.role-pause:hover, .role-pause:focus-visible { color: var(--text); }
-.role-pause:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.role-pause svg { width: 16px; height: 16px; fill: currentColor; }
-.role-pause .ic-play, .role-pause[aria-pressed="true"] .ic-pause { display: none; }
-.role-pause[aria-pressed="true"] .ic-play { display: block; }
-.role-pause[hidden] { display: none; }

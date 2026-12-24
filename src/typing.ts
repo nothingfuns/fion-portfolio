@@ -59,17 +59,7 @@ function startRoles() {
   const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
   // Keeps going; holds still while the reader hovers or focuses the greeting + button, and when the tab is hidden
   const cell = role.closest<HTMLElement>('.hero-copy-cell');
-  const btn = document.querySelector<HTMLButtonElement>('.role-pause');
-  let off = false;
-  if (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', () => {
-      off = !off;
-      btn.setAttribute('aria-pressed', String(off));
-      btn.setAttribute('aria-label', off ? 'Resume the changing job title' : 'Pause the changing job title');
-    });
-  }
-  const idle = async () => { while (off || document.hidden || cell?.matches(':hover') || cell?.contains(document.activeElement)) await wait(500); };
+  const idle = async () => { while (document.hidden || cell?.matches(':hover') || cell?.contains(document.activeElement)) await wait(500); };
   (async () => {
     for (;;) {
       await wait(2500); await idle();
