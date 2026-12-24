@@ -3,10 +3,19 @@ export {};
 // this list automatically, nothing else needs to change.
 const PROJECTS = [
   {
+    title: 'ö.Space',
+    description: 'Your space, thoughtfully composed: a web app for planning a home with movable, modular walls, from floor plan to 3D walk-through to a priced order.',
+    image: 'assets/images/web/thumb-ospace.webp',
+    small: 'assets/images/web/thumb-ospace-480.webp',
+    color: 'mint',
+    link: 'projects/ospace.html'
+  },
+  {
     title: 'FirstDate',
     description: "Redesigning the homepage of GovTech's dating app pilot to carry the seriousness of a government-backed site while feeling approachable, so it attracts serious daters.",
     image: 'assets/images/web/thumb-firstdate.webp',
     small: 'assets/images/web/thumb-firstdate-480.webp',
+    color: 'accent',
     link: 'projects/firstdate.html'
   },
   {
@@ -14,6 +23,7 @@ const PROJECTS = [
     description: 'A low-friction budgeting app designed to reduce manual logging and user drop-off.',
     image: 'assets/images/web/thumb-66days.webp',
     small: 'assets/images/web/thumb-66days-480.webp',
+    color: 'butter',
     link: 'projects/66-days.html'
   },
   {
@@ -21,12 +31,14 @@ const PROJECTS = [
     description: 'Using an embodied robot mediator to help educators gain real-time situational awareness and connect with shy or reserved learners.',
     image: 'assets/images/web/thumb-flowerRobot.webp',
     small: 'assets/images/web/thumb-flowerRobot-480.webp',
+    color: 'mint',
     link: 'projects/robotic-mediator.html'
   },
   {
     title: 'Redesigning EV Charging',
     description: 'A mobile, autonomous charging pod designed to decouple EV charging from fixed parking bays.',
     image: 'assets/images/web/thumb-ev.webp',
+    color: 'peri',
     link: 'projects/pip.html'
   },
   // Hidden until their case study pages exist; uncomment to show them again.
@@ -52,7 +64,7 @@ function renderProjects() {
   const h = list.dataset.heading || 'h3';
 
   list.innerHTML = PROJECTS.map(p => `
-    <article class="project-card" style="${p.link ? '' : 'opacity: 0.85;'}">
+    <article class="project-card" style="--c: var(--${p.color || 'accent'});${p.link ? '' : ' opacity: 0.85;'}">
       <div class="project-media ${p.image ? '' : 'placeholder'}">
         ${p.image 
           ? `<img src="${ROOT}${p.image}"${p.small ? ` srcset="${ROOT}${p.small} 480w, ${ROOT}${p.image} 900w" sizes="(max-width: 768px) calc(100vw - 48px), 340px"` : ''} alt="${p.title} preview" loading="lazy" decoding="async">` 

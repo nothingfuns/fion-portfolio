@@ -1730,10 +1730,7 @@ html.wipe-reveal::before  { visibility: visible; animation: overlay-out 0.4s cub
 .timeline-card :is(.quote, em), .timeline-card .timeline-quote { color: var(--butter); }
 
 /* Project images: offset solid colour box behind instead of a white frame */
-.project-card .project-media:not(.placeholder) { border: 0; border-radius: 4px; box-shadow: 12px 12px 0 var(--accent); }
-.project-card:nth-child(4n+2) .project-media:not(.placeholder) { box-shadow: 12px 12px 0 var(--butter); }
-.project-card:nth-child(4n+3) .project-media:not(.placeholder) { box-shadow: 12px 12px 0 var(--peri); }
-.project-card:nth-child(4n+4) .project-media:not(.placeholder) { box-shadow: 12px 12px 0 var(--mint); }
+.project-card .project-media:not(.placeholder) { border: 0; border-radius: 4px; box-shadow: 12px 12px 0 var(--c, var(--accent)); }
 
 /* Case study spacing: the reset zeroes every margin, so give stacked blocks room.
    :where() keeps specificity at 0 so any existing class or inline margin still wins. */
@@ -1999,3 +1996,46 @@ html.js-drop .project-card.is-in > div:not(.project-media) { opacity: 1; transla
 html.js-drop .flow-stage:not(.is-in) :is(.flow-eyebrow, .flow-title) { opacity: 0; translate: 0 -40px; }
 html.js-drop .flow-eyebrow, html.js-drop .flow-title { transition: opacity 0.5s ease, translate 0.8s cubic-bezier(0.34, 1.45, 0.5, 1); }
 html.js-drop .flow-title { transition-delay: 0.12s; }
+
+/* ---------- ö.Space case study: the FirstDate layout (.fd) in ö.Space's warm browns, cream and Cormorant serif ---------- */
+.fd.os { --fdpink: #ead9bb; }
+.fd.os[data-mood="linen"]  { --m1: #4a3c32; --m2: #2e2620; --m3: #3a2e27; }
+.fd.os[data-mood="clay"]   { --m1: #6b4f3c; --m2: #4a3a2e; --m3: #5a4536; }
+.fd.os[data-mood="walnut"] { --m1: #3d2c22; --m2: #5a4232; --m3: #2a201a; }
+.fd.os[data-mood="sage"]   { --m1: #4a5236; --m2: #3f3428; --m3: #4e5e34; }
+.os :is(.polaroid, .sticker, .os-logo) { background: #fbf5ea; }
+.os :is(.note, .sheet, .strip) { background: #332a24; }
+.os .case-section-title, .os .statement, .os .bridge p, .os .polaroid figcaption, .os .os-logo { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
+.os .os-logo { display: inline-block; margin: 0 auto; padding: 10px 30px 16px; border-radius: 4px; color: #3a2e27; font-weight: 500; letter-spacing: -0.02em; box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4); transform: rotate(-2deg); }
+.os .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.os .shots + .shots { margin-top: 30px; }
+.os .os-video { position: relative; aspect-ratio: 16 / 9; border-radius: 2px; overflow: hidden; background: #000; }
+.os .os-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.os .subsection > p { color: var(--text-dim); }
+.os .btn-primary { background: #fbf5ea; color: #3a2e27; }
+.os .btn-primary:hover, .os .btn-primary:focus-visible { background: #ead9bb; color: #3a2e27; }
+.os .stickers + ul { margin-top: 22px; }
+.os .owned .note ul { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.os .owned .note li { color: var(--text-dim); font-size: 0.92rem; }
+.os .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; margin: 44px 0 0; padding: 0; list-style: none; text-align: center; }
+.os .stats.two { grid-template-columns: repeat(2, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; }
+.os .stats li::before { display: none; }
+.os .stats b { display: block; color: var(--fdpink); font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(3rem, 8vw, 4.4rem); line-height: 1; }
+.os .stats small { font-size: 0.45em; color: var(--text-dim); }
+.os .stats span { display: block; margin-top: 6px; color: var(--text-dim); font-size: 0.92rem; }
+@media (max-width: 760px) { .os .stats { grid-template-columns: 1fr; } }
+.os .case-title.os-logo { max-width: 16ch; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; }
+.os .os-logo em { font-style: italic; color: #6b7350; }
+.os .case-subtitle strong { color: var(--text); }
+.os .os-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: start; width: 100%; margin: 44px 0 0; padding: 0; list-style: none; }
+.os .os-links li::before { display: none; }
+.os .os-links a { display: flex; flex-direction: column; padding-bottom: 16px; color: #3a2e27; text-decoration: none; }
+.os .os-links img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 2px; }
+.os .os-links b { margin: 12px 8px 4px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 1.15rem; }
+.os .os-links a > span { margin: 0 8px; color: #6b5d52; font-size: 0.85rem; line-height: 1.4; }
+.os .os-links a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+@media (max-width: 760px) { .os .os-links { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; } }
+.os .case-title.os-logo { max-width: none; font-size: clamp(2.8rem, 9vw, 5rem); line-height: 1; }
+.os .os-tag { display: block; margin-top: 6px; font-size: 0.32em; font-weight: 500; letter-spacing: 0; color: #5f5248; }
+.os .polaroid video { display: block; width: 100%; height: auto; border-radius: 2px; background: #000; }
+.os .subsection .polaroid.wide + .polaroid.wide { margin-top: 30px; }

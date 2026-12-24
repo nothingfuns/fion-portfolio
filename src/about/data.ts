@@ -15,6 +15,17 @@ export interface Entry {
 
 export const WORK: Entry[] = [
   {
+    id: 'ospace', org: 'ö.Space (SUTD Spatial Design Studio)', place: 'Singapore',
+    dates: 'Sep – Dec 2026', title: 'Product & Design Lead, Developer',
+    bullets: [
+      'Co-led an end-to-end B2C web app for planning homes with ö.Space’s modular, movable walls, from 2D layout editing and 3D visualisation to a client quotation, owning discovery, USP, branding, testing, front-end code and the final pitch.',
+      'Designed an interactive landing page around the movable-wall USP, and unified the UI with ö.Space’s warm palette, subtle glassmorphism and a ShadCN design system, keeping AI use lean to limit the client’s running costs.',
+      'Ran a user survey and 2 rounds of usability testing; insights led us to pivot my layout-suggestion algorithm into drag-and-drop space templates, and to cut copy, group actions and add a guided walkthrough.',
+      'Wrote 60 of 184 pull requests, including the sight-line (isovist) feature and UI-to-backend integration, and introduced sprints with a code freeze 2 weeks before the showcase, so we shipped without a single all-nighter.',
+    ],
+    link: { href: 'projects/ospace.html', label: 'Read the case study' },
+  },
+  {
     id: 'firstdate', org: 'FirstDate (GovTech)', place: 'Singapore',
     dates: 'Jul – Sep 2026', title: 'UX Designer Intern',
     bullets: [
