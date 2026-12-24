@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ospace: standard style quiz</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: Karla, system-ui, sans-serif; color: #1E1C19; background: #F3EFE8; min-height: 1000px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 18px 48px; background: #FBF9F5; border-bottom: 1px solid #DDD6CA">
+<div style="font-family: Newsreader, Georgia, serif; font-size: 26px">Ospace</div>
+<ol aria-label="Progress" style="display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: #5F5A52">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 8px">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C9CFBF; color: #2E3626; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">✓</span><span>{{s.label}}</span></sc-if>
+<sc-if value="{{s.cur}}" hint-placeholder-val="{{false}}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #3F4B33; color: #FBF9F5; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">{{s.n}}</span><span aria-current="step" style="color: #1E1C19; font-weight: 700">{{s.label}}</span></sc-if>
+<sc-if value="{{s.todo}}" hint-placeholder-val="{{true}}"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #A39B8E; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">{{s.n}}</span><span>{{s.label}}</span></sc-if>
+</li>
+</sc-for>
+</ol>
+<a href="#" style="font-size: 14px; color: #3F4B33">Save &amp; continue later</a>
+</header>
+
+<sc-if value="{{inQuiz}}" hint-placeholder-val="{{true}}">
+<main style="max-width: 760px; margin: 0 auto; padding: 48px 48px 64px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px">
+<span style="font-size: 14px; color: #5F5A52">Question {{qNum}} of 5 · about a minute</span>
+<div role="progressbar" aria-label="Quiz progress" aria-valuenow="{{qNum}}" aria-valuemin="0" aria-valuemax="5" style="flex: 1; max-width: 320px; height: 4px; border-radius: 2px; background: #DDD6CA"><div style="height: 4px; border-radius: 2px; background: #3F4B33; width: {{qPct}}"></div></div>
+</div>
+<h1 id="q-h" style="margin: 0 0 24px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 40px; line-height: 1.15">{{q.title}}</h1>
+<div role="radiogroup" aria-labelledby="q-h" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="font: inherit; color: #1E1C19; text-align: left; display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 10px 18px; border-radius: 12px; background: #FBF9F5; cursor: pointer; border: {{o.border}}; box-shadow: {{o.ring}}">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #3F4B33; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0"><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: #3F4B33"></span></sc-if></span>
+<sc-if value="{{o.unsure}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; border: 1.5px dashed #A39B8E; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #5F5A52; flex-shrink: 0">?</span></sc-if>
+<sc-if value="{{o.hasSw}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 8px; overflow: hidden; display: flex; flex-shrink: 0; border: 1px solid #DDD6CA; box-sizing: border-box"><sc-for list="{{o.sw}}" as="c" hint-placeholder-count="3"><span style="flex: 1; background: {{c.v}}"></span></sc-for></span></sc-if>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 700">{{o.label}}</span><span style="font-size: 14px; color: #5F5A52">{{o.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: 36px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<button type="button" onClick="{{prev}}" style="font: inherit; font-size: 16px; min-height: 52px; padding: 0 12px; border: 0; background: none; color: #3F4B33; text-decoration: underline; cursor: pointer">Back</button>
+<button type="button" onClick="{{next}}" disabled="{{noNext}}" style="font: inherit; font-size: 16px; font-weight: 500; min-height: 52px; padding: 0 32px; border-radius: 999px; border: 0; cursor: pointer; background: {{nextBg}}; color: {{nextFg}}">{{nextLabel}}</button>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{inResult}}" hint-placeholder-val="{{false}}">
+<main style="max-width: 1280px; margin: 0 auto; padding: 28px 48px 64px; box-sizing: border-box">
+<nav aria-label="Back to the quiz" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
+<button type="button" onClick="{{toQuiz}}" style="font: inherit; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #3F4B33; background: #FBF9F5; color: #3F4B33; cursor: pointer"><span aria-hidden="true">‹</span> Back to style quiz</button>
+</nav>
+<p style="margin: 0 0 8px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5F5A52">Your style</p>
+<h1 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 50px; line-height: 1.05">You're {{top.style}}</h1>
+<p style="margin: 0 0 28px; max-width: 760px; font-size: 18px; line-height: 1.55; color: #3A352E">{{top.desc}}</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<section aria-labelledby="why-h" style="background: #FBF9F5; border: 1px solid #DDD6CA; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="why-h" style="margin: 0; font-size: 17px; font-weight: 700">Because you chose</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{because}}" as="b" hint-placeholder-count="4"><span style="font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid #C9C2B6; background: #F3EFE8">{{b.v}}</span></sc-for>
+</div>
+</section>
+</aside>
+
+<section style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div role="radiogroup" aria-label="Style matches" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="font: inherit; color: #1E1C19; text-align: left; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #FBF9F5; cursor: pointer; border: {{c.border}}; box-shadow: {{c.ring}}">
+<span aria-hidden="true" style="display: flex; border-radius: 8px; overflow: hidden; flex-shrink: 0"><span style="width: 16px; height: 46px; background: {{c.c1}}"></span><span style="width: 16px; height: 46px; background: {{c.c2}}"></span><span style="width: 16px; height: 46px; background: {{c.c3}}"></span></span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 700">{{c.style}}</span><span style="font-size: 12px; color: #3F4B33">{{c.tag}}</span></span>
+</button>
+</sc-for>
+</div>
+
+<div role="img" aria-label="{{visLabel}}" style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: {{p.main}}">
+<div style="position: absolute; inset: 0 0 22% 0; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgba(30,28,25,0.12) calc(12.5% - 1px) 12.5%)"></div>
+<div style="position: absolute; left: 37.5%; width: 37.5%; top: 0; bottom: 22%; background: {{p.feat}}"></div>
+<div style="position: absolute; left: 80%; width: 12.5%; top: 18%; height: 40%; background: {{p.acc}}"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: #A57F57"></div>
+<div style="position: absolute; left: 40%; bottom: 20%; width: 32%; height: 13%; border-radius: 10px 10px 4px 4px; background: #B9AE9C"></div>
+<div style="position: absolute; inset: 0; background: {{lt.overlay}}"></div>
+<span style="position: absolute; left: 14px; top: 12px; font-size: 13px; color: #3A352E; background: #FBF9F5; padding: 4px 10px; border-radius: 999px">{{p.style}} · {{lt.label}}</span>
+</div>
+<div role="radiogroup" aria-label="Lighting" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{lights}}" as="l" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{l.on}}" onClick="{{l.pick}}" style="font: inherit; font-size: 14px; color: #1E1C19; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 14px 4px 4px; border-radius: 999px; cursor: pointer; border: 1px solid #C9C2B6; background: {{l.bg}}; box-shadow: {{l.ring}}"><span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: {{l.dot}}; border: 1px solid rgba(30,28,25,0.15)"></span>{{l.label}}<span style="font-size: 12px; color: #5F5A52">{{l.k}}</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; background: #FBF9F5; border: 1px solid #DDD6CA; border-radius: 16px; padding: 18px 20px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 18px">
+<sc-for list="{{fin}}" as="f" hint-placeholder-count="3">
+<li style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #DDD6CA; box-sizing: border-box; background: {{f.c}}"></span><span style="display: flex; flex-direction: column"><span style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #5F5A52">{{f.role}}</span><span style="font-weight: 700">{{f.name}}</span></span></li>
+</sc-for>
+</ul>
+<a href="#" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #3F4B33; color: #FBF9F5; text-decoration: none; font-weight: 500">Use this palette</a>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 0 4px"><a href="#" style="color: #3F4B33">Save &amp; share</a><a href="#" style="color: #3F4B33">Request physical samples</a></div>
+</section>
+</div>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["quiz","result"],"default":"quiz"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const res = props.start === 'result';
+    this.state = res ? { step: 5, ans: { 0: 'calm', 1: 'warm', 2: 'wood', 3: 'low', 4: 'gentle' }, si: 0, light: null } : { step: 0, ans: {}, si: 0, light: null };
+  }
+  renderVals() {
+    const s = this.state; const set = (p) => this.setState(p);
+    const Q = [
+      { title: 'I want my home to feel…', o: [
+        { id: 'calm', label: 'Calm and serene', sub: 'Quiet, uncluttered', sw: ['#EDE6DA', '#C8A97E'], sc: { japandi: 2, minimal: 1, scandi: 1 } },
+        { id: 'cosy', label: 'Cosy and warm', sub: 'Soft, inviting, lived-in', sw: ['#D9B9A0', '#9C6B4E'], sc: { earthy: 2, japandi: 1 } },
+        { id: 'fresh', label: 'Light and fresh', sub: 'Bright and airy', sw: ['#F7F5F0', '#A9B7B5'], sc: { scandi: 2, minimal: 1 } },
+        { id: 'bold', label: 'Bold and striking', sub: 'Sharp, with impact', sw: ['#3B3A38', '#7A5A40'], sc: { modern: 2, industrial: 1 } },
+        { id: 'u', label: 'I’m not sure yet', sub: 'We’ll use your other answers', unsure: true, sc: {} }] },
+      { title: 'The colours I’m drawn to are…', o: [
+        { id: 'warm', label: 'Warm neutrals', sub: 'Cream, sand, oak', sw: ['#E6D6C4', '#C8A97E', '#8B8478'], sc: { japandi: 2, earthy: 1 } },
+        { id: 'white', label: 'Whites and soft greys', sub: 'Clean and light', sw: ['#F7F5F0', '#D9D9D4', '#A9A9A4'], sc: { minimal: 2, scandi: 1, modern: 1 } },
+        { id: 'earth', label: 'Earthy greens and clay', sub: 'Olive, terracotta, moss', sw: ['#A3B19E', '#9C6B4E', '#6B7350'], sc: { earthy: 2 }, colour: true },
+        { id: 'moody', label: 'Deep and moody', sub: 'Charcoal, walnut, navy', sw: ['#3B3A38', '#5A4130', '#2E3F5C'], sc: { industrial: 2, modern: 1 }, colour: true },
+        { id: 'u', label: 'I’m not sure yet', sub: 'Show me a mix', unsure: true, sc: {} }] },
+      { title: 'The finish I’d most like to touch is…', o: [
+        { id: 'wood', label: 'Natural wood grain', sub: 'Oak, ash, walnut', sw: ['#C8A97E', '#B8946A', '#D4B78F'], sc: { japandi: 2, scandi: 1 }, nat: true },
+        { id: 'matte', label: 'Smooth and matte', sub: 'Clean, seamless', sw: ['#D9D9D4', '#E9E7E0'], sc: { minimal: 1, modern: 1, scandi: 1 }, nat: false },
+        { id: 'tex', label: 'Textured, like stone or plaster', sub: 'Tactile and rich', sw: ['#B9B2A6', '#A39B8E', '#C9C2B6'], sc: { industrial: 2, earthy: 1 }, nat: true },
+        { id: 'mix', label: 'A mix of everything', sub: 'Layered and eclectic', sw: ['#C8A97E', '#D9D9D4', '#9C6B4E'], sc: { earthy: 1 } },
+        { id: 'u', label: 'I’m not sure yet', sub: 'We’ll suggest one', unsure: true, sc: {} }] },
+      { title: 'The furniture I love is…', o: [
+        { id: 'low', label: 'Low and natural wood', sub: 'Simple, crafted, close to the floor', sw: ['#C8A97E', '#EDE6DA'], sc: { japandi: 2 } },
+        { id: 'sleek', label: 'Clean-lined and sleek', sub: 'Metal, lacquer, sharp edges', sw: ['#2B2A28', '#F4F3F0'], sc: { modern: 2, minimal: 1 } },
+        { id: 'vintage', label: 'Vintage and mixed', sub: 'Found pieces, leather, patina', sw: ['#8C6A4C', '#5A4130', '#B7704D'], sc: { earthy: 2, industrial: 1 } },
+        { id: 'soft', label: 'Soft and cosy', sub: 'Plump sofas, light fabrics', sw: ['#F4F1EA', '#D9C6A5'], sc: { scandi: 2, earthy: 1 } },
+        { id: 'u', label: 'I’m not sure yet', sub: 'Buying new later', unsure: true, sc: {} }] },
+      { title: 'My feature wall should be…', o: [
+        { id: 'barely', label: 'Barely there', sub: 'Tone on tone', sw: ['#EDE6DA', '#E2D8C8'], sc: { minimal: 2, japandi: 1 } },
+        { id: 'gentle', label: 'A gentle contrast', sub: 'Noticeable but soft', sw: ['#EDE6DA', '#C8A97E'], sc: { japandi: 1, scandi: 1, earthy: 1 } },
+        { id: 'state', label: 'A real statement', sub: 'The first thing you see', sw: ['#EDE6DA', '#3B3A38'], sc: { modern: 2, industrial: 1 } },
+        { id: 'u', label: 'I’m not sure yet', sub: 'Show me options', unsure: true, sc: {} }] }];
+    const g = (a, b) => 'repeating-linear-gradient(90deg, ' + a + ' 0 10px, ' + b + ' 10px 13px)';
+    const STY = {
+      japandi: { style: 'Warm Japandi', desc: 'Calm, natural and low in contrast: light woods, soft whites and a touch of stone.', nat: 80, main: ['Washi white', '#EDE6DA'], fN: ['Fluted light oak', g('#C8A97E', '#B8946A'), '#C8A97E'], fS: ['Smooth sand', '#D9CFC0', '#D9CFC0'], aQ: ['Stone grey', '#8B8478'], aC: ['Moss', '#6B7350'] },
+      scandi: { style: 'Soft Scandinavian', desc: 'Bright, airy and practical: pale timbers, chalky whites and soft, cool accents.', nat: 60, main: ['Chalk', '#F4F1EA'], fN: ['Birch veneer', g('#E3D5BF', '#D8C8AE'), '#E3D5BF'], fS: ['Pale grey', '#D9D9D4', '#D9D9D4'], aQ: ['Fjord grey', '#7F8F8C'], aC: ['Powder blue', '#A9BCD0'] },
+      modern: { style: 'Modern', desc: 'Crisp and confident: strong contrast, smooth surfaces and a dark statement wall.', nat: 20, main: ['Gallery white', '#F4F3F0'], fN: ['Fluted walnut', g('#7A5A40', '#664A33'), '#7A5A40'], fS: ['Smooth lacquer', '#2B2A28', '#2B2A28'], aQ: ['Charcoal', '#3B3A38'], aC: ['Deep navy', '#2E3F5C'] },
+      earthy: { style: 'Earthy Natural', desc: 'Warm, grounded and textured: clay, olive and rich wood tones that feel lived-in.', nat: 75, main: ['Sand', '#E6D6C4'], fN: ['Limewash-look', 'repeating-linear-gradient(30deg, #D9C9B4 0 6px, #D2C1AA 6px 12px)', '#D9C9B4'], fS: ['Clay', '#C99A7E', '#C99A7E'], aQ: ['Umber', '#6E5A44'], aC: ['Terracotta', '#B7704D'] },
+      industrial: { style: 'Industrial', desc: 'Raw and urban: concrete, dark timber and black details.', nat: 55, main: ['Cement', '#CFCFCB'], fN: ['Dark-stained timber', g('#5A4130', '#4A3526'), '#5A4130'], fS: ['Concrete-look', 'repeating-linear-gradient(45deg, #A5A4A0 0 3px, #9C9B96 3px 6px)', '#9C9B96'], aQ: ['Ink black', '#1E1C19'], aC: ['Rust', '#B7704D'] },
+      minimal: { style: 'Minimalist', desc: 'Quiet and pared back: soft whites, gentle greys and as little as possible.', nat: 30, main: ['Snow', '#F2F1EE'], fN: ['Pale oak', g('#E3D2B4', '#D8C6A6'), '#E3D2B4'], fS: ['Mist', '#E2E2DE', '#E2E2DE'], aQ: ['Greige', '#B9B2A6'], aC: ['Powder blue', '#A9BCD0'] } };
+    const LIGHTS = [
+      { id: 'warm', label: 'Warm white', k: '~2700–3000K', dot: '#F6D9A8', overlay: 'rgba(255,170,90,0.20)' },
+      { id: 'natural', label: 'Natural white', k: '~4000K', dot: '#FBF6EC', overlay: 'transparent' },
+      { id: 'day', label: 'Daylight', k: '~5000–6500K', dot: '#E3ECF7', overlay: 'rgba(170,200,255,0.18)' },
+      { id: 'eve', label: 'Evening lamps', k: 'dimmed', dot: '#C98F4E', overlay: 'radial-gradient(circle at 20% 35%, rgba(255,190,110,0.30), rgba(30,22,12,0.42) 75%)' }];
+    const step = s.step;
+    const curTop = step < 5 ? 1 : 2;
+    const ring = (on) => ({ border: on ? '1px solid #3F4B33' : '1px solid #DDD6CA', ring: on ? 'inset 0 0 0 2px #3F4B33' : 'none' });
+    const out = {
+      steps: ['Layout', 'Style quiz', 'Curated looks', '3D view', 'Price'].map((label, i) => ({ label, n: String(i + 1), done: i < curTop, cur: i === curTop, todo: i > curTop })),
+      inQuiz: step < 5, inResult: step === 5, toQuiz: () => set({ step: 0 })
+    };
+    if (step < 5) {
+      const q = Q[step]; const sel = s.ans[step];
+      out.q = q; out.qNum = String(step + 1); out.qPct = ((step + 1) * 20) + '%';
+      out.opts = q.o.map((o) => ({ ...o, on: sel === o.id, unsure: !!o.unsure, hasSw: !o.unsure, sw: (o.sw || []).map((v) => ({ v })), ...ring(sel === o.id),
+        pick: () => set({ ans: { ...s.ans, [step]: o.id } }) }));
+      out.prev = () => set({ step: Math.max(0, step - 1) });
+      out.noNext = !sel; out.nextBg = sel ? '#3F4B33' : '#E7E1D7'; out.nextFg = sel ? '#FBF9F5' : '#6E685F';
+      out.nextLabel = step === 4 ? 'See my style' : 'Next';
+      out.next = () => { if (sel) set({ step: step + 1, si: 0 }); };
+      return out;
+    }
+    const score = { japandi: 0.5, scandi: 0, modern: 0, earthy: 0, industrial: 0, minimal: 0 };
+    const chosen = Q.map((q, i) => q.o.find((x) => x.id === s.ans[i]));
+    chosen.forEach((o) => { if (o) Object.keys(o.sc).forEach((k) => { score[k] += o.sc[k]; }); });
+    const ranked = Object.keys(score).sort((a, b) => score[b] - score[a]).slice(0, 3);
+    const finish = chosen[2]; const colourOn = !!(chosen[1] && chosen[1].colour) || !!(chosen[0] && chosen[0].id === 'bold');
+    const pal = (k) => { const x = STY[k]; const nat = finish && typeof finish.nat === 'boolean' ? finish.nat : x.nat >= 50;
+      const f = nat ? x.fN : x.fS; const a = colourOn ? x.aC : x.aQ;
+      return { style: x.style, main: x.main[1], mainN: x.main[0], feat: f[1], featC: f[2], featN: f[0], acc: a[1], accN: a[0] }; };
+    const si = Math.min(s.si, 2);
+    const p = pal(ranked[si]);
+    out.p = p; out.top = STY[ranked[0]];
+    out.cards = ranked.map((k, i) => { const pp = pal(k); return { style: pp.style, c1: pp.main, c2: pp.featC, c3: pp.acc, on: i === si, ...ring(i === si),
+      tag: i === 0 ? 'Best match' : (i === 1 ? 'Close second' : 'A different take'), pick: () => set({ si: i }) }; });
+    out.fin = [{ role: 'Main', name: p.mainN, c: p.main }, { role: 'Feature', name: p.featN, c: p.featC }, { role: 'Accent', name: p.accN, c: p.acc }];
+    const because = chosen.filter((o) => o && !o.unsure).map((o) => ({ v: o.label }));
+    out.because = because.length ? because : [{ v: 'No strong preferences, so we picked a popular style' }];
+    const defLight = chosen[0] && (chosen[0].id === 'calm' || chosen[0].id === 'cosy') ? 'warm' : 'natural';
+    const lid = s.light || defLight; const lt = LIGHTS.find((l) => l.id === lid);
+    out.lt = lt;
+    out.lights = LIGHTS.map((l) => ({ label: l.label, k: l.id === defLight ? 'suggested' : l.k, dot: l.dot, on: l.id === lid,
+      bg: l.id === lid ? '#E6E9DF' : '#FBF9F5', ring: l.id === lid ? 'inset 0 0 0 2px #3F4B33' : 'none', pick: () => set({ light: l.id }) }));
+    out.visLabel = p.style + ' palette: ' + p.mainN + ' main walls, ' + p.featN + ' feature, ' + p.accN + ' accent, under ' + lt.label.toLowerCase() + ' light';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

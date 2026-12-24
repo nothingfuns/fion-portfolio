@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ospace: use, style, build your palette</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Karla:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: Karla, system-ui, sans-serif; color: #1E1C19; background: #F3EFE8; min-height: 1000px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 18px 48px; background: #FBF9F5; border-bottom: 1px solid #DDD6CA">
+<div style="font-family: Newsreader, Georgia, serif; font-size: 26px">Ospace</div>
+<ol aria-label="Progress" style="display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: #5F5A52">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li style="display: flex; align-items: center; gap: 8px">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #C9CFBF; color: #2E3626; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">✓</span><span>{{s.label}}</span></sc-if>
+<sc-if value="{{s.cur}}" hint-placeholder-val="{{false}}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #3F4B33; color: #FBF9F5; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">{{s.n}}</span><span aria-current="step" style="color: #1E1C19; font-weight: 700">{{s.label}}</span></sc-if>
+<sc-if value="{{s.todo}}" hint-placeholder-val="{{true}}"><span style="width: 22px; height: 22px; border-radius: 50%; border: 1px solid #A39B8E; display: inline-flex; align-items: center; justify-content: center; font-size: 12px">{{s.n}}</span><span>{{s.label}}</span></sc-if>
+</li>
+</sc-for>
+</ol>
+<a href="#" style="font-size: 14px; color: #3F4B33">Save &amp; continue later</a>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 32px 48px 64px; box-sizing: border-box">
+<nav aria-label="Quiz steps" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px">
+<sc-for list="{{sub}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.go}}" aria-current="{{t.aria}}" style="font: inherit; font-size: 14px; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; border: {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-weight: {{t.weight}}">{{t.label}}</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{true}}">
+<h1 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1.1">How will this space be used?</h1>
+<p style="margin: 0 0 28px; max-width: 680px; font-size: 18px; line-height: 1.55; color: #5F5A52">How you use a room sets the ground rules, like how much contrast it can take. Your style comes next.</p>
+<fieldset style="border: 0; margin: 0 0 28px; padding: 0">
+<legend style="font-weight: 700; font-size: 17px; margin-bottom: 12px">Which room are you designing?</legend>
+<div role="radiogroup" aria-label="Room" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{rooms}}" as="r" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="font: inherit; color: #1E1C19; text-align: left; display: flex; flex-direction: column; gap: 4px; min-height: 96px; padding: 16px; border-radius: 14px; background: #FBF9F5; cursor: pointer; border: {{r.border}}; box-shadow: {{r.ring}}"><span style="font-weight: 700; font-size: 17px">{{r.label}}</span><span style="font-size: 14px; color: #5F5A52">{{r.sub}}</span></button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 17px; margin-bottom: 4px">What happens there?</legend>
+<p style="margin: 0 0 12px; font-size: 15px; color: #5F5A52">Pick any.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{acts}}" as="a" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{a.on}}" onClick="{{a.pick}}" style="font: inherit; font-size: 15px; min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; border: 1px solid #A39B8E; background: {{a.bg}}; color: {{a.fg}}">{{a.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{false}}">
+<h1 style="margin: 0 0 10px; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1.1">What style do you like?</h1>
+<p style="margin: 0 0 28px; max-width: 680px; font-size: 18px; line-height: 1.55; color: #5F5A52">Pick the closest one, then tell us your colours. Modern can be black and white, or blue and violet.</p>
+<div role="radiogroup" aria-label="Style" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px">
+<sc-for list="{{styles}}" as="st" hint-placeholder-count="6">
+<button type="button" role="radio" aria-checked="{{st.on}}" onClick="{{st.pick}}" style="font: inherit; color: #1E1C19; text-align: left; display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 14px; background: #FBF9F5; cursor: pointer; border: {{st.border}}; box-shadow: {{st.ring}}">
+<span aria-hidden="true" style="display: flex; border-radius: 8px; overflow: hidden; flex-shrink: 0"><sc-for list="{{st.sw}}" as="c" hint-placeholder-count="3"><span style="width: 20px; height: 52px; background: {{c.v}}"></span></sc-for></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 17px">{{st.label}}</span><span style="font-size: 14px; color: #5F5A52">{{st.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 48px">
+<fieldset style="border: 0; margin: 0; padding: 0; flex: 1 1 420px">
+<legend style="font-weight: 700; font-size: 17px; margin-bottom: 4px">Accent colours you love</legend>
+<p style="margin: 0 0 12px; font-size: 15px; color: #5F5A52">Up to two. Skip and we'll use your style's classics.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{accChips}}" as="a" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{a.on}}" onClick="{{a.pick}}" style="font: inherit; font-size: 15px; color: #1E1C19; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px 4px 4px; border-radius: 999px; cursor: pointer; border: 1px solid #C9C2B6; background: {{a.bg}}; box-shadow: {{a.ring}}"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: {{a.c}}"></span>{{a.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="flex: 1 1 360px">
+<label for="own-words" style="display: block; font-weight: 700; font-size: 17px; margin-bottom: 4px">Or describe it in your words</label>
+<p style="margin: 0 0 12px; font-size: 15px; color: #5F5A52">Optional. We'll match it to the closest style.</p>
+<input id="own-words" type="text" placeholder="e.g. modern, but with blue and violet" style="width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; min-height: 52px; padding: 0 16px; border: 1px solid #A39B8E; border-radius: 12px; background: #FBF9F5; color: #1E1C19">
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 24px">
+<div>
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #5F5A52">{{brief}}</p>
+<h1 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 44px; line-height: 1.1">Build your palette</h1>
+</div>
+<p style="margin: 0; max-width: 460px; font-size: 15px; line-height: 1.5; color: #5F5A52">Every option below matches your style. Tap to add or remove; the panel on the right keeps it balanced.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<section aria-label="Finish options" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{roles}}" as="g" hint-placeholder-count="3">
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">{{g.title}}</h2>
+<span style="font-size: 14px; color: #5F5A52">{{g.hint}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{g.opts}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="font: inherit; color: #1E1C19; text-align: left; padding: 0; border-radius: 14px; overflow: hidden; background: #FBF9F5; cursor: pointer; display: flex; flex-direction: column; border: {{o.border}}; box-shadow: {{o.ring}}">
+<span aria-hidden="true" style="display: block; position: relative; height: 84px; background: {{o.bg}}"><sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span style="position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: #3F4B33; color: #FBF9F5; display: flex; align-items: center; justify-content: center; font-size: 13px">✓</span></sc-if></span>
+<span style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700">{{o.name}}</span><span style="font-size: 13px; color: #5F5A52">{{o.note}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+
+<aside style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div role="img" aria-label="{{visLabel}}" style="position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: {{v.main}}">
+<div style="position: absolute; left: 0; top: 0; bottom: 22%; width: 22%; background: {{v.side}}"></div>
+<div style="position: absolute; inset: 0 0 22% 0; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgba(30,28,25,0.12) calc(12.5% - 1px) 12.5%)"></div>
+<sc-if value="{{v.hasTex}}" hint-placeholder-val="{{true}}"><div style="position: absolute; left: 37.5%; width: 37.5%; top: 0; bottom: 22%; background: {{v.tex}}"></div></sc-if>
+<sc-if value="{{v.hasTex2}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 25%; width: 12.5%; top: 0; bottom: 22%; background: {{v.tex2}}"></div></sc-if>
+<sc-if value="{{v.hasA1}}" hint-placeholder-val="{{true}}"><div style="position: absolute; left: 80%; width: 12.5%; top: 16%; height: 40%; background: {{v.a1}}"></div></sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: #A57F57"></div>
+<div style="position: absolute; left: 40%; bottom: 20%; width: 32%; height: 13%; border-radius: 10px 10px 4px 4px; background: #B9AE9C"></div>
+<sc-if value="{{v.hasA2}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 43%; bottom: 31%; width: 8%; height: 7%; border-radius: 6px; background: {{v.a2}}"></div></sc-if>
+<sc-if value="{{v.hasA3}}" hint-placeholder-val="{{false}}"><div style="position: absolute; left: 61%; bottom: 31%; width: 8%; height: 7%; border-radius: 6px; background: {{v.a3}}"></div></sc-if>
+<div style="position: absolute; inset: 0; background: {{lt.overlay}}"></div>
+<span style="position: absolute; left: 12px; top: 10px; font-size: 13px; color: #3A352E; background: #FBF9F5; padding: 4px 10px; border-radius: 999px">{{lt.tag}}</span>
+</div>
+
+<fieldset style="border: 0; margin: 0; padding: 0">
+<legend style="font-weight: 700; font-size: 15px; margin-bottom: 8px">Preview under different lighting</legend>
+<div role="radiogroup" aria-label="Lighting" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{lights}}" as="l" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{l.on}}" onClick="{{l.pick}}" style="font: inherit; color: #1E1C19; text-align: left; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: #FBF9F5; cursor: pointer; border: {{l.border}}; box-shadow: {{l.ring}}">
+<span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; background: {{l.dot}}; border: 1px solid rgba(30,28,25,0.15)"></span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 14px">{{l.label}}</span><span style="font-size: 12px; color: #5F5A52">{{l.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 8px 0 0; font-size: 13px; color: #5F5A52">{{lightTip}}</p>
+</fieldset>
+
+<section aria-labelledby="bal-h" style="background: #FBF9F5; border: 1px solid #DDD6CA; border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h2 id="bal-h" style="margin: 0; font-size: 17px; font-weight: 700">Palette balance</h2>
+<span style="font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: {{verdictBg}}; color: {{verdictFg}}">{{verdict}}</span>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{checks}}" as="k" hint-placeholder-count="3">
+<li style="display: flex; gap: 12px; align-items: flex-start">
+<span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: {{k.iconBg}}; color: {{k.iconFg}}">{{k.icon}}</span>
+<span style="display: flex; flex-direction: column; gap: 2px; flex: 1">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 700">{{k.label}}</span><span style="font-size: 14px; color: #3A352E">{{k.count}} picked · aim for {{k.aim}}</span></span>
+<span style="font-size: 14px; line-height: 1.4; color: {{k.msgFg}}">{{k.msg}}</span>
+</span>
+</li>
+</sc-for>
+</ul>
+<div style="border-top: 1px solid #E7E1D7; padding-top: 12px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 700">For your {{roomName}}</p>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: #3A352E">
+<sc-for list="{{tips}}" as="t" hint-placeholder-count="2"><li>{{t.v}}</li></sc-for>
+</ul>
+</div>
+<p style="margin: 0; font-size: 12px; color: #5F5A52">Based on common interior-design rules of thumb (roughly 60% neutrals, 30% texture, 10% accent).</p>
+</section>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="#" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #3F4B33; color: #FBF9F5; text-decoration: none; font-weight: 500">Use this palette</a>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 0 4px"><a href="#" style="color: #3F4B33">Save &amp; share palette</a><a href="#" style="color: #3F4B33">Request physical samples</a></div>
+</div>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{notLast}}" hint-placeholder-val="{{true}}">
+<div style="margin-top: 36px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<button type="button" onClick="{{back}}" style="font: inherit; font-size: 16px; min-height: 52px; padding: 0 12px; border: 0; background: none; color: #3F4B33; text-decoration: underline; cursor: pointer">Back</button>
+<button type="button" onClick="{{next}}" style="font: inherit; font-size: 16px; font-weight: 500; min-height: 52px; padding: 0 32px; border-radius: 999px; border: 0; background: #3F4B33; color: #FBF9F5; cursor: pointer">{{nextLabel}}</button>
+</div>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["use","style","build"],"default":"use"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = props.start;
+    const step = st === 'build' ? 2 : st === 'style' ? 1 : 0;
+    const demo = step > 0;
+    this.state = { step, room: demo ? 'living' : 'living', acts: demo ? ['host', 'unwind'] : ['host'],
+      style: demo ? 'modern' : null, accents: demo ? ['blue', 'purple'] : [],
+      sel: step === 2 ? { neutral: ['n0', 'n1'], texture: ['t0'], accent: ['a0', 'a1', 'a2'] } : null, light: null };
+  }
+  renderVals() {
+    const s = this.state; const set = (p) => this.setState(p);
+    const ROOMS = [
+      { id: 'living', label: 'Living & dining', sub: 'The everyday hub' },
+      { id: 'bed', label: 'Bedroom', sub: 'Rest and recharge' },
+      { id: 'study', label: 'Study / WFH', sub: 'Calls and deep work' },
+      { id: 'kids', label: 'Kid’s room', sub: 'Play now, study later' },
+      { id: 'flex', label: 'Flexible room', sub: 'Guest room, gym, nursery' }];
+    const ACTS = [{ id: 'host', label: 'Hosting friends' }, { id: 'unwind', label: 'Unwinding' }, { id: 'focus', label: 'Focused work' }, { id: 'play', label: 'Kids playing' }, { id: 'sleep', label: 'Sleeping well' }];
+    const STY = [
+      { id: 'japandi', label: 'Japandi', sub: 'Calm, natural, low contrast', sw: ['#EDE6DA', '#C8A97E', '#8B8478'], tone: 'soft', def: ['green', 'black'],
+        n: [['Washi white', '#EDE6DA'], ['Linen', '#E2D8C8'], ['Stone grey', '#8B8478']],
+        t: [['Fluted light oak', 'repeating-linear-gradient(90deg, #C8A97E 0 10px, #B8946A 10px 13px)'], ['Ash veneer', 'repeating-linear-gradient(90deg, #D8C3A0 0 22px, #CDB690 22px 24px)'], ['Washi paper-look', 'repeating-linear-gradient(0deg, #E9E2D6 0 3px, #E2DACC 3px 5px)']] },
+      { id: 'scandi', label: 'Scandinavian', sub: 'Bright, airy, simple', sw: ['#F4F1EA', '#D9C6A5', '#A9B7B5'], tone: 'soft', def: ['blue', 'green'],
+        n: [['Chalk', '#F4F1EA'], ['Pale grey', '#D9D9D4'], ['Fjord grey', '#7F8F8C']],
+        t: [['Birch veneer', 'repeating-linear-gradient(90deg, #E3D5BF 0 22px, #D8C8AE 22px 24px)'], ['White-oiled oak', 'repeating-linear-gradient(90deg, #E8DCC8 0 10px, #DCCDB4 10px 12px)'], ['Felt-look panel', 'repeating-linear-gradient(45deg, #C9CDC8 0 2px, #C0C5BF 2px 4px)']] },
+      { id: 'modern', label: 'Modern', sub: 'Crisp, confident, sleek', sw: ['#F4F3F0', '#3B3A38', '#7A5A40'], tone: 'deep', def: ['black', 'blue'],
+        n: [['Gallery white', '#F4F3F0'], ['Cool grey', '#C9CACB'], ['Warm concrete', '#DCD6CC']],
+        t: [['Fluted walnut', 'repeating-linear-gradient(90deg, #7A5A40 0 10px, #664A33 10px 13px)'], ['Smooth lacquer', '#2B2A28'], ['Concrete-look', 'repeating-linear-gradient(45deg, #A5A4A0 0 3px, #9C9B96 3px 6px)']] },
+      { id: 'industrial', label: 'Industrial', sub: 'Raw, urban, textured', sw: ['#CFCFCB', '#5A4130', '#1E1C19'], tone: 'deep', def: ['black', 'terracotta'],
+        n: [['Cement', '#CFCFCB'], ['Off-white', '#EDEBE6'], ['Graphite', '#5E5E5C']],
+        t: [['Concrete-look', 'repeating-linear-gradient(45deg, #A5A4A0 0 3px, #9C9B96 3px 6px)'], ['Dark-stained timber', 'repeating-linear-gradient(90deg, #5A4130 0 18px, #4A3526 18px 20px)'], ['Metal-look', 'repeating-linear-gradient(90deg, #2B2A28 0 30px, #3B3A38 30px 32px)']] },
+      { id: 'earthy', label: 'Earthy', sub: 'Warm, grounded, organic', sw: ['#E6D6C4', '#9C6B4E', '#6B7350'], tone: 'soft', def: ['terracotta', 'green'],
+        n: [['Sand', '#E6D6C4'], ['Oat', '#EADBC8'], ['Parchment', '#E4E0D3']],
+        t: [['Limewash-look', 'repeating-linear-gradient(30deg, #D9C9B4 0 6px, #D2C1AA 6px 12px)'], ['Rattan-look weave', 'repeating-linear-gradient(45deg, #C9A979 0 4px, #B8946A 4px 8px)'], ['Fluted walnut', 'repeating-linear-gradient(90deg, #7A5A40 0 10px, #664A33 10px 13px)']] },
+      { id: 'minimal', label: 'Minimalist', sub: 'Quiet, pared back', sw: ['#F2F1EE', '#D9D9D4', '#B9B2A6'], tone: 'soft', def: ['black'],
+        n: [['Snow', '#F2F1EE'], ['Mist', '#E2E2DE'], ['Greige', '#B9B2A6']],
+        t: [['Micro-cement-look', 'repeating-linear-gradient(45deg, #DDDBD6 0 3px, #D6D4CF 3px 6px)'], ['Pale oak', 'repeating-linear-gradient(90deg, #E3D2B4 0 10px, #D8C6A6 10px 12px)'], ['Smooth matte', '#E9E8E4']] }];
+    const ACC = {
+      blue: { label: 'Blue', c: '#4F6D8F', soft: ['Powder blue', '#A9BCD0'], deep: ['Deep navy', '#2E3F5C'] },
+      purple: { label: 'Violet', c: '#7A6690', soft: ['Dusty lilac', '#B8A9C9'], deep: ['Aubergine', '#5B4A6E'] },
+      green: { label: 'Green', c: '#6B7350', soft: ['Sage', '#A3B19E'], deep: ['Forest', '#3F4B33'] },
+      terracotta: { label: 'Terracotta', c: '#B7704D', soft: ['Clay', '#C99A7E'], deep: ['Terracotta', '#B7704D'] },
+      yellow: { label: 'Mustard', c: '#C9A13B', soft: ['Butter', '#E8D49A'], deep: ['Mustard', '#C9A13B'] },
+      black: { label: 'Black', c: '#1E1C19', soft: ['Charcoal', '#3B3A38'], deep: ['Ink black', '#1E1C19'] } };
+    const LIGHTS = [
+      { id: 'warm', label: 'Warm white', sub: '~2700–3000K · cosy', dot: '#F6D9A8', overlay: 'rgba(255,170,90,0.20)' },
+      { id: 'natural', label: 'Natural white', sub: '~4000K · balanced', dot: '#FBF6EC', overlay: 'transparent' },
+      { id: 'day', label: 'Daylight', sub: '~5000–6500K · crisp', dot: '#E3ECF7', overlay: 'rgba(170,200,255,0.18)' },
+      { id: 'eve', label: 'Evening lamps', sub: 'Dimmed, warm pools', dot: '#C98F4E', overlay: 'radial-gradient(circle at 25% 30%, rgba(255,190,110,0.30), rgba(30,22,12,0.45) 75%)' }];
+
+    const step = s.step;
+    const curTop = step < 2 ? 1 : 2;
+    const out = {
+      steps: ['Layout', 'Style quiz', 'Curated looks', '3D view', 'Price'].map((label, i) => ({ label, n: String(i + 1), done: i < curTop, cur: i === curTop, todo: i > curTop })),
+      s0: step === 0, s1: step === 1, s2: step === 2, notLast: step < 2,
+      sub: ['1 · How you’ll use it', '2 · Your style', '3 · Build your palette'].map((label, i) => ({ label, aria: i === step ? 'step' : 'false',
+        border: i === step ? '1px solid #3F4B33' : '1px solid #C9C2B6', bg: i === step ? '#3F4B33' : (i < step ? '#E6E9DF' : '#FBF9F5'),
+        fg: i === step ? '#FBF9F5' : '#1E1C19', weight: i === step ? '700' : '400', go: () => set({ step: i }) })),
+      back: () => set({ step: Math.max(0, step - 1) }),
+      nextLabel: step === 0 ? 'Next: your style' : 'Build my palette',
+      next: () => set({ step: step + 1, style: s.style || 'japandi' })
+    };
+    const pick1 = (on) => ({ border: on ? '1px solid #3F4B33' : '1px solid #DDD6CA', ring: on ? 'inset 0 0 0 2px #3F4B33' : 'none' });
+    out.rooms = ROOMS.map((r) => ({ ...r, on: s.room === r.id, ...pick1(s.room === r.id), pick: () => set({ room: r.id }) }));
+    out.acts = ACTS.map((a) => { const on = s.acts.indexOf(a.id) >= 0; return { ...a, on, bg: on ? '#3F4B33' : '#FBF9F5', fg: on ? '#FBF9F5' : '#1E1C19',
+      pick: () => set({ acts: on ? s.acts.filter((x) => x !== a.id) : [...s.acts, a.id] }) }; });
+    out.styles = STY.map((x) => ({ id: x.id, label: x.label, sub: x.sub, sw: x.sw.map((v) => ({ v })), on: s.style === x.id, ...pick1(s.style === x.id), pick: () => set({ style: x.id, sel: null }) }));
+    out.accChips = Object.keys(ACC).map((k) => { const on = s.accents.indexOf(k) >= 0; return { label: ACC[k].label, c: ACC[k].c, on,
+      bg: on ? '#E6E9DF' : '#FBF9F5', ring: on ? 'inset 0 0 0 2px #3F4B33' : 'none',
+      pick: () => set({ sel: null, accents: on ? s.accents.filter((x) => x !== k) : (s.accents.length < 2 ? [...s.accents, k] : [s.accents[1], k]) }) }; });
+
+    if (step === 2) {
+      const sty = STY.find((x) => x.id === (s.style || 'japandi'));
+      const cols = s.accents.length ? s.accents : sty.def;
+      const prim = sty.tone, sec = prim === 'deep' ? 'soft' : 'deep';
+      const accList = [];
+      cols.forEach((k) => accList.push(ACC[k][prim]));
+      cols.forEach((k) => accList.push(ACC[k][sec]));
+      const accOpts = accList.slice(0, 3);
+      const sel = s.sel || { neutral: ['n0'], texture: ['t0'], accent: ['a0'] };
+      const toggle = (role, id) => { const cur = sel[role]; const on = cur.indexOf(id) >= 0;
+        set({ sel: { ...sel, [role]: on ? cur.filter((x) => x !== id) : [...cur, id] } }); };
+      const mk = (role, prefix, list, notes) => list.map((o, i) => { const id = prefix + i; const on = sel[role].indexOf(id) >= 0;
+        return { name: o[0], bg: o[1], note: notes[i], on, border: on ? '1px solid #3F4B33' : '1px solid #DDD6CA', ring: on ? 'inset 0 0 0 2px #3F4B33' : 'none', pick: () => toggle(role, id) }; });
+      out.roles = [
+        { title: 'Neutrals', hint: 'Most of your walls', opts: mk('neutral', 'n', sty.n, ['Main walls', 'Second neutral', 'Deeper neutral']) },
+        { title: 'Textures', hint: 'One feature wall', opts: mk('texture', 't', sty.t, ['Feature wall', 'Feature wall', 'Feature wall']) },
+        { title: 'Accents', hint: 'A panel or niche', opts: mk('accent', 'a', accOpts, accOpts.map(() => 'From your colours')) }];
+      const nPick = sel.neutral.map((id) => sty.n[+id.slice(1)]);
+      const tPick = sel.texture.map((id) => sty.t[+id.slice(1)]);
+      const aPick = sel.accent.map((id) => accOpts[+id.slice(1)]);
+      out.v = { main: nPick[0] ? nPick[0][1] : '#F2F1EE', side: nPick[1] ? nPick[1][1] : (nPick[0] ? nPick[0][1] : '#F2F1EE'),
+        hasTex: !!tPick[0], tex: tPick[0] ? tPick[0][1] : 'transparent', hasTex2: !!tPick[1], tex2: tPick[1] ? tPick[1][1] : 'transparent',
+        hasA1: !!aPick[0], a1: aPick[0] ? aPick[0][1] : 'transparent', hasA2: !!aPick[1], a2: aPick[1] ? aPick[1][1] : 'transparent',
+        hasA3: !!aPick[2], a3: aPick[2] ? aPick[2][1] : 'transparent' };
+      const room = ROOMS.find((r) => r.id === s.room) || ROOMS[0];
+      out.roomName = room.label.toLowerCase();
+      out.brief = room.label + ' · ' + sty.label + (s.accents.length ? ' · ' + s.accents.map((k) => ACC[k].label.toLowerCase()).join(' & ') : '');
+      const defLight = (s.room === 'study' || s.acts.indexOf('focus') >= 0) ? 'natural' : 'warm';
+      const lid = s.light || defLight;
+      const lt = LIGHTS.find((l) => l.id === lid);
+      out.lt = { overlay: lt.overlay, tag: 'Preview · ' + lt.label };
+      out.lights = LIGHTS.map((l) => ({ ...l, on: l.id === lid, ...pick1(l.id === lid), pick: () => set({ light: l.id }) }));
+      out.lightTip = 'Suggested for your ' + room.label.toLowerCase() + ': ' + LIGHTS.find((l) => l.id === defLight).label.toLowerCase() + '. Finishes shift under each, so check your favourites in all four.';
+      out.visLabel = 'Preview of your palette on a sample wall under ' + lt.label.toLowerCase() + ' light';
+
+      const chk = (label, n, lo, hi, aim, msgs) => {
+        const st = n < lo ? 'low' : n > hi ? 'high' : 'ok';
+        return { label, count: String(n), aim, msg: msgs[st], icon: st === 'ok' ? '✓' : '!',
+          iconBg: st === 'ok' ? '#E6E9DF' : '#F6E3CF', iconFg: st === 'ok' ? '#2E3626' : '#8E4A12', msgFg: st === 'ok' ? '#5F5A52' : '#6E3A0E', st };
+      };
+      const checks = [
+        chk('Neutrals', nPick.length, 1, 3, '1–3', { low: 'Pick at least one neutral for most of your walls.', ok: 'A calm base for most of your walls.', high: 'Keep it to three or fewer.' }),
+        chk('Textures', tPick.length, 1, 2, '1–2', { low: 'Add one texture so the room doesn’t feel flat.', ok: 'Enough texture to add depth without clutter.', high: 'Three textures compete. Keep it to one or two.' }),
+        chk('Accents', aPick.length, 0, 2, '1–2', { low: '', ok: aPick.length ? 'Personality without overload.' : 'Optional: one accent adds personality.', high: 'Too many accents. Designers usually stop at one or two so a room doesn’t feel busy.' })];
+      out.checks = checks;
+      const bad = checks.filter((c) => c.st !== 'ok').length;
+      out.verdict = bad ? bad + ' to fix' : 'Balanced';
+      out.verdictBg = bad ? '#F6E3CF' : '#E6E9DF'; out.verdictFg = bad ? '#6E3A0E' : '#2E3626';
+      const T = { host: 'Hosting: a textured feature wall gives guests a focal point.', unwind: 'Unwinding: warm white light and natural textures feel calmest.',
+        focus: 'Focused work: keep contrast low near the desk; put accents out of your eye line.', play: 'Kids playing: lighter neutrals keep a busy room feeling open.',
+        sleep: 'Sleeping well: softer neutrals; skip high-contrast accents near the bed.' };
+      const tips = s.acts.map((a) => T[a]).filter(Boolean);
+      out.tips = (tips.length ? tips : ['Pick what happens in this room to get specific tips.']).map((v) => ({ v }));
+    }
+    return out;
+  }
+}
+</script>
+</body>
+</html>
