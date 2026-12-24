@@ -3,6 +3,13 @@ export {};
 // this list automatically, nothing else needs to change.
 const PROJECTS = [
   {
+    title: 'FirstDate',
+    description: "Redesigning the homepage of GovTech's dating app pilot to carry the seriousness of a government-backed site while feeling approachable, so it attracts serious daters.",
+    image: 'assets/images/web/thumb-firstdate.webp',
+    small: 'assets/images/web/thumb-firstdate-480.webp',
+    link: 'projects/firstdate.html'
+  },
+  {
     title: '66 Days',
     description: 'A low-friction budgeting app designed to reduce manual logging and user drop-off.',
     image: 'assets/images/web/thumb-66days.webp',
@@ -22,18 +29,19 @@ const PROJECTS = [
     image: 'assets/images/web/thumb-ev.webp',
     link: 'projects/pip.html'
   },
-  {
-    title: 'Portfolio Revamp',
-    description: 'From a rigid web builder to a custom-deployed responsive portfolio built with Figma design tokens and code.',
-    image: null,
-    link: null
-  },
-  {
-    title: 'Car Exterior Lights',
-    description: 'Reinventing automotive exterior lighting to enhance vehicle-to-vehicle communication between drivers.',
-    image: null,
-    link: null
-  },
+  // Hidden until their case study pages exist; uncomment to show them again.
+  // {
+  //   title: 'Portfolio Revamp',
+  //   description: 'From a rigid web builder to a custom-deployed responsive portfolio built with Figma design tokens and code.',
+  //   image: null,
+  //   link: null
+  // },
+  // {
+  //   title: 'Car Exterior Lights',
+  //   description: 'Reinventing automotive exterior lighting to enhance vehicle-to-vehicle communication between drivers.',
+  //   image: null,
+  //   link: null
+  // },
 ];
 
 function renderProjects() {

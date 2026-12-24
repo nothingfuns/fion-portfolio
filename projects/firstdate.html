@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirstDate — Case Study — Fion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="../css/style.css">
+<!-- page wipe: arrive covered if we came from a wipe (js/transition.js) -->
+<script>try{if(sessionStorage.getItem('fion-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wipe-pending')}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-header" id="site-header" data-active=""></header>
+
+<main id="main" class="fd">
+  <section class="case-hero" data-mood="serious">
+    <div class="case-hero-bg" style="background-image:url('../assets/images/web/fd-after.webp'); background-position:top; background-color:#6e0b2c; filter:blur(10px); transform:scale(1.08);"></div>
+    <div class="container case-narrow">
+      <h1 class="case-title fd-logo"><img src="../assets/images/web/fd-logo.png" alt="FirstDate" width="504" height="148"></h1>
+      <p class="case-subtitle">Redesigning the homepage of GovTech's dating app pilot to carry the seriousness of a government-backed site while feeling approachable, so it attracts serious daters.</p>
+      <a class="btn btn-primary hero-link" href="https://firstdate.sandbox.gov.sg/" target="_blank" rel="noopener">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a>
+      <dl class="strip dog-ear">
+        <div><dt>Role</dt><dd>UX Designer Intern</dd></div>
+        <div><dt>Team</dt><dd>3 UI/UX interns (incl. me), plus designers, devs and a PM</dd></div>
+        <div><dt>Timeframe</dt><dd>2.5 months, 2026</dd></div>
+        <div><dt>Company</dt><dd>GovTech Singapore</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <nav class="story-nav" aria-label="Case study chapters">
+    <ol>
+      <li><a href="#problem"><span class="rail-label">Problem</span></a></li>
+      <li><a href="#explore"><span class="rail-label">Explore</span></a></li>
+      <li><a href="#test"><span class="rail-label">Test</span></a></li>
+      <li><a href="#rewrite"><span class="rail-label">Rewrite</span></a></li>
+      <li><a href="#launch"><span class="rail-label">Launch</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="case-section reveal" data-mood="serious">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Before and After</h2>
+      <div class="shots two">
+        <figure class="polaroid" style="--r:-2deg">
+          <div class="frame"><div class="shot" tabindex="0" role="group" aria-label="Before: scrollable screenshot of the beta homepage"><img src="../assets/images/web/fd-before.webp" alt="The beta homepage: a pastel gradient with butterflies and the headline 'Dating, without the swipe'" width="1200" height="2666" loading="lazy" decoding="async"></div><button type="button" class="zoom enlarge" aria-label="Enlarge: Before screenshot"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg; --d:.12s">
+          <div class="frame"><div class="shot" tabindex="0" role="group" aria-label="After: scrollable screenshot of the launched homepage"><img src="../assets/images/web/fd-after.webp" alt="The launched homepage: 'FirstDate. Start something real.' with illustrated steps and product screenshots" width="1200" height="2801" loading="lazy" decoding="async"></div><button type="button" class="zoom enlarge" aria-label="Enlarge: After screenshot"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+          <figcaption>After</figcaption>
+        </figure>
+      </div>
+      <p class="hint">Scroll inside the two page screens. Tap any other image to enlarge it.</p>
+    </div>
+  </section>
+
+  <section class="case-section reveal" id="problem" data-chapter="problem" data-mood="serious">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">The Problem</h2>
+      <p class="lead">FirstDate matches public officers through a questionnaire, one match at a time, with no swiping. The beta homepage didn't get that across.</p>
+      <ul class="notes">
+        <li class="note" style="--r:-2deg; --y:0px"><span class="tape" aria-hidden="true"></span><h3>Too whimsical</h3><p>Gradients and butterflies felt playful, not trustworthy.</p></li>
+        <li class="note" style="--r:1.5deg; --y:18px; --d:.12s"><span class="tape" aria-hidden="true"></span><h3>Too vague</h3><p>&ldquo;Matched by what matters&rdquo; didn't say how it works.</p></li>
+        <li class="note" style="--r:-1deg; --y:6px; --d:.24s"><span class="tape" aria-hidden="true"></span><h3>No product shown</h3><p>People couldn't picture what they'd sign up for.</p></li>
+      </ul>
+      <p class="source">Found in user testing before I joined.</p>
+      <p class="statement">&ldquo;How might we say <span class="mark">&lsquo;dating app&rsquo; at a glance</span>, without looking too serious or too playful?&rdquo;</p>
+      <div class="subsection">
+        <h3>Ideas for building credibility</h3>
+        <ul class="stickers">
+          <li class="sticker">Bold, solid colours</li>
+          <li class="sticker">Show the real UI</li>
+          <li class="sticker">Explain the matching</li>
+          <li class="sticker">GovTech branding</li>
+          <li class="sticker">Testimonials</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>So we each tried a different fix.</p></div>
+
+  <section class="case-section reveal" id="explore" data-chapter="explore" data-mood="playful">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Three Directions</h2>
+      <p class="lead">Each of us three interns designed a homepage. Mine was the most exploratory: <span class="mark">solid maroon instead of gradients</span>.</p>
+      <div class="shots three">
+        <figure class="polaroid" style="--r:-2deg">
+          <button type="button" class="zoom crop" aria-label="Enlarge: Another intern's design"><img src="../assets/images/web/fd-intern-a.webp" alt="Another intern's design: light gradient background with product screenshots" width="1000" height="2565" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Strong product visuals</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:1.5deg; --d:.12s">
+          <button type="button" class="zoom crop" aria-label="Enlarge: Another intern's design"><img src="../assets/images/web/fd-intern-b.webp" alt="Another intern's design: minimal cream layout" width="1000" height="2519" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Simple, but dull</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:-1deg; --d:.24s">
+          <button type="button" class="zoom crop" aria-label="Enlarge: My design"><img src="../assets/images/web/fd-mine.webp" alt="My design: bold maroon layout with the headline 'Dating, without the swipe'" width="976" height="3401" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Mine: bold and solid</figcaption>
+        </figure>
+      </div>
+      <div class="sheet two-col dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <div>
+          <h3>What worked in mine</h3>
+          <ul><li>Clearly a dating app</li><li>Eye-catching two-tone headline</li></ul>
+        </div>
+        <div>
+          <h3>What didn't</h3>
+          <ul><li>Felt like serious romance, which could scare people off</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Each one had something worth keeping.</p></div>
+
+  <section class="case-section reveal" data-chapter="explore" data-mood="playful">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Combining the Ideas</h2>
+      <p class="lead">We merged all three into two versions. Adding a new pink made one too busy, so we tested the other.</p>
+      <div class="shots two">
+        <figure class="polaroid" style="--r:-1.5deg">
+          <button type="button" class="zoom crop" aria-label="Enlarge: Merged design with pink"><img src="../assets/images/web/fd-merged-pink.webp" alt="Merged design in maroon and pink with line-art illustrations" width="1000" height="2469" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Playful, but busy</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg; --d:.12s">
+          <button type="button" class="zoom crop" aria-label="Enlarge: The tested version"><img src="../assets/images/web/fd-tested.webp" alt="Merged design in cream and pink with product screenshots, used for testing" width="1000" height="2574" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>The version we tested</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Then we put it in front of people.</p></div>
+
+  <section class="case-section reveal" id="test" data-chapter="test" data-mood="serious">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Guerilla Testing</h2>
+      <!-- TODO: how many people, and where. Add your slide 14 reflection once it's written. -->
+      <p class="lead">We asked people three things.</p>
+      <ul class="stickers">
+        <li class="sticker">Does it say &ldquo;dating app&rdquo;?</li>
+        <li class="sticker">Does the USP stand out?</li>
+        <li class="sticker">Do people trust it?</li>
+      </ul>
+      <div class="sheet ruled dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <ul>
+          <li><b>Preferred, but felt AI-made</b><span>The dotted background and all-caps headline felt generated.</span></li>
+          <li><b>Not trustworthy yet</b><span>Soft pink gradients didn't feel credible.</span></li>
+          <li><b>The product wasn't explained</b><span>No clear visual of the app, the matching, or why the government is involved.</span></li>
+          <li><b>People wanted proof</b><span>Success stories, and who's in the pool: size, ages, gender balance.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>The words were the weakest part.</p></div>
+
+  <section class="case-section reveal" id="rewrite" data-chapter="rewrite" data-mood="romantic">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Leading With What Users Gain</h2>
+      <p class="lead">The selling points felt vague and cold. We led with benefits and wrote to &ldquo;you&rdquo;.</p>
+      <figure class="polaroid wide" style="--r:-.6deg">
+        <button type="button" class="zoom" aria-label="Enlarge: copy evolution"><img src="../assets/images/web/fd-copy-evolution.webp" alt="Copy evolution. Original: 'Matched by what matters' and 'No fakes, no drama'. Iteration: 'Meaningful Introductions', 'Safe By Design', 'One Intentional Match'. Final: 'Swipe Fatigue Ends Here' and 'Built For Privacy, Not Profit'." width="1600" height="1150" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <figcaption>Original, iteration, final</figcaption>
+      </figure>
+      <div class="note asked" style="--r:1deg">
+        <span class="tape" aria-hidden="true"></span>
+        <h3>What testers asked about the iteration</h3>
+        <ul>
+          <li><b>&ldquo;Government-backed&rdquo;</b> Why is the government involved?</li>
+          <li><b>&ldquo;Singpass verified&rdquo;</b> Who else is on here?</li>
+          <li><b>&ldquo;One match&rdquo;</b> How does that work?</li>
+        </ul>
+      </div>
+      <p class="statement">&ldquo;<span class="mark">Built for privacy, not profit.</span>&rdquo;</p>
+      <p class="source">Government backing became a reason to trust FirstDate, not a worry.</p>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Here's what went live.</p></div>
+
+  <section class="case-section reveal" id="launch" data-chapter="launch" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">The Launched Homepage</h2>
+      <figure class="polaroid wide" style="--r:-.8deg">
+        <div class="frame"><div class="shot tall" tabindex="0" role="group" aria-label="The launched homepage: scrollable screenshot"><img src="../assets/images/web/fd-after.webp" alt="The full launched FirstDate homepage" width="1200" height="2801" loading="lazy" decoding="async"></div><button type="button" class="zoom enlarge" aria-label="Enlarge: the launched homepage"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <figcaption>The launched homepage</figcaption>
+      </figure>
+      <p class="hint">Scroll inside the screen, or <a href="https://firstdate.sandbox.gov.sg/" target="_blank" rel="noopener">visit the live site<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      <div class="subsection">
+        <h3>What changed from the tested version</h3>
+        <ul>
+          <li><strong>Illustrations:</strong> I sourced vector art from unDraw (free for commercial use).</li>
+          <li><strong>Sentence case:</strong> no more all-caps, so it feels friendlier.</li>
+          <li><strong>Softer gradient:</strong> designed by another intern.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-chapter="launch" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Accessibility Checks</h2>
+      <div class="shots two small">
+        <figure class="polaroid" style="--r:-1.5deg">
+          <button type="button" class="zoom" aria-label="Enlarge: FAQ accordion"><img src="../assets/images/web/fd-a11y-faq.webp" alt="FAQ accordion with several answers open at once" width="1400" height="1300" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>FAQ accordion</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg; --d:.12s">
+          <button type="button" class="zoom" aria-label="Enlarge: contrast check card"><img src="../assets/images/web/fd-a11y-card.webp" alt="Step card 'Tell us how your date went!' used in the contrast check" width="372" height="328" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Contrast check</figcaption>
+        </figure>
+      </div>
+      <div class="subsection">
+        <ul>
+          <li><strong>FAQ accordion:</strong> now allows several answers open, so people can compare them.</li>
+          <li><strong>Colour contrast:</strong> a design system colour failed WCAG AA, so we replaced it.</li>
+          <li><strong>Text size:</strong> small text inside screenshots is treated as imagery.</li>
+          <li><strong>Carousel:</strong> kept as a visual scroll effect, since buttons broke the spacing.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">My 2.5 Months</h2>
+      <!-- TODO: these steps are a draft from your notes; fix wording and order. -->
+      <p class="lead">Where I fit into the team's work.</p>
+      <ol class="timeline">
+          <li><span class="n">1</span><span class="t">Designed my own homepage in bold maroon</span></li>
+          <li><span class="n">2</span><span class="t">Merged the three designs</span></li>
+          <li><span class="n">3</span><span class="t">Ran guerilla testing</span></li>
+          <li><span class="n">4</span><span class="t">Rewrote the copy to lead with benefits</span></li>
+          <li><span class="n">5</span><span class="t">Sourced illustrations, switched to sentence case</span></li>
+          <li><span class="n">6</span><span class="t">Made staging match Figma</span></li>
+          <li><span class="n">7</span><span class="t">Ran desk and accessibility checks</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Key Outcomes</h2>
+      <div class="sheet dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <ul class="checks">
+          <li>Launched a homepage built from the best of three designs.</li>
+          <li>Rewrote the selling points to lead with what users gain.</li>
+          <li>Turned government backing into a reason to trust.</li>
+          <li>Fixed a contrast failure and made the FAQ easier to use.</li>
+          <!-- TODO: add a metric if you have one (sign-ups, applications) -->
+        </ul>
+      </div>
+      <div class="subsection">
+        <h3>Next steps</h3>
+        <ul><li>Explore microinteractions on the live page.</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script>const ROOT = '../';</script>
+<script type="module" src="/src/partials.ts"></script>
+<script type="module" src="/src/transition.ts"></script>
+<script type="module" src="/src/firstdate.ts"></script>
+</body>
+</html>

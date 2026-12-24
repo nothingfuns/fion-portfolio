@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
 import { resolve } from 'node:path';
 
-const pages = ['index', 'about', 'projects', 'contact', 'projects/66-days', 'projects/pip', 'projects/robotic-mediator'];
+const pages = ['index', 'about', 'projects', 'contact', 'projects/66-days', 'projects/pip', 'projects/robotic-mediator', 'projects/firstdate'];
 
 export default defineConfig({
   plugins: [react(), tailwind()],
