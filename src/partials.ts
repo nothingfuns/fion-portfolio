@@ -1,5 +1,6 @@
 // Shared header + footer, injected into every page.
 // Edit ONCE here and it updates across the whole site.
+import './magnet'; // the footer's Let's Talk! button leans toward the cursor on every page
 
 // One hand-drawn coral stroke for the whole nav: it sits under the current
 // page and glides to whichever link you hover or focus.
@@ -40,26 +41,94 @@ function siteHeader(active) {
   `;
 }
 
-function siteFooter() {
-  return `
-    <div class="container">
-      <a class="footer-talk" href="${ROOT}contact.html">Let's Talk!</a>
-      <div class="footer-contact">
-        <a href="https://www.linkedin.com/in/goykaixuan/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z"/></svg>
-        </a>
+const EMAIL = 'goyfion@gmail.com';
+const LINKEDIN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8z"/></svg>';
 
-        <a href="mailto:goyfion@gmail.com">goyfion@gmail.com</a>
+// Footer = a closing desk: sign-off + Let's Talk!, a taped email note (click to copy), a "Currently" note
+// with live Singapore time, and a one-line colophon. The contact page gets a thank-you instead of the
+// Let's Talk! button (it IS the talk page), so the left side isn't left empty.
+function siteFooter(active) {
+  const signoff = active === 'contact' ? `
+      <div class="footer-signoff">
+        <h2 class="footer-title">Thanks for stopping by.</h2>
+      </div>` : `
+      <div class="footer-signoff">
+        <h2 class="footer-title">Got something to build?</h2>
+        <a class="btn btn-primary btn-magnet" href="${ROOT}contact.html">Let's Talk!</a>
+      </div>`;
+  return `
+    <div class="container footer-desk">
+      ${signoff}
+      <div class="footer-notes">
+        <div class="f-note f-email">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="f-label">Email me</span>
+          <button type="button" class="f-copy" aria-describedby="f-copy-hint">${EMAIL}</button>
+          <span class="f-hint" id="f-copy-hint">Click to copy, or <a href="mailto:${EMAIL}">open your mail app</a>.</span>
+          <span class="f-stamp" aria-live="polite"></span>
+        </div>
+        <div class="f-note f-now">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="f-label">Currently</span>
+          <p>Based in Singapore · it's <span class="f-time">--:--</span> here</p>
+          <p>Open to product design roles from May 2027</p>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p class="footer-colophon">Designed in Figma, coded with AI, tested on real people.</p>
+        <div class="footer-contact">
+          <a href="https://www.linkedin.com/in/goykaixuan/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">${LINKEDIN_ICON}</a>
+        </div>
       </div>
     </div>
   `;
+}
+
+function footerBehaviour(footerEl) {
+  // live Singapore time, so overseas recruiters know when to expect a reply
+  const time = footerEl.querySelector('.f-time');
+  const fmt = new Intl.DateTimeFormat('en-SG', { timeZone: 'Asia/Singapore', hour: 'numeric', minute: '2-digit' });
+  const tick = () => { if (time) time.textContent = fmt.format(new Date()).toLowerCase(); };
+  tick(); setInterval(tick, 30000);
+
+  // click the email to copy it; a "Copied!" stamp lands on the note. No clipboard? Fall back to the mail app.
+  const copy = footerEl.querySelector('.f-copy');
+  const stamp = footerEl.querySelector('.f-stamp');
+  let hide = 0;
+  copy?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(EMAIL); }
+    catch { location.href = `mailto:${EMAIL}`; return; }
+    stamp.textContent = 'Copied!';
+    stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
+    clearTimeout(hide);
+    hide = window.setTimeout(() => { stamp.classList.remove('on'); stamp.textContent = ''; }, 2200);
+  });
+}
+
+// The home "About Me" teaser and the footer drift up and fade in, one piece after another, the first time they
+// scroll into view. Content stays visible without JS, with reduced motion, or without IntersectionObserver.
+function rise() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const groups = ['.about-teaser > *', '.footer-signoff, .f-email, .f-now, .footer-base'];
+  const items = [];
+  groups.forEach(sel => document.querySelectorAll<HTMLElement>(sel).forEach((el, i) => { el.style.setProperty('--rd', `${i * 0.12}s`); items.push(el); }));
+  if (!items.length) return;
+  items.forEach(el => el.classList.add('rise'));
+  // anything already on screen shows straight away, so nothing flashes out and back in
+  items.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
+  document.documentElement.classList.add('js-rise');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(el => { if (!el.classList.contains('is-in')) io.observe(el); });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const headerEl = document.getElementById('site-header');
   const footerEl = document.getElementById('site-footer');
   if (headerEl) headerEl.innerHTML = siteHeader(headerEl.dataset.active);
-  if (footerEl) footerEl.innerHTML = siteFooter();
+  if (footerEl) { footerEl.innerHTML = siteFooter(headerEl && headerEl.dataset.active); footerBehaviour(footerEl); }
+  rise();
 
   const toggle = document.getElementById('nav-toggle');
   const links = document.getElementById('nav-links');

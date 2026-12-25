@@ -79,7 +79,7 @@ export function AboutPage() {
               <li key={t} className={`${c} rounded-[3px] px-3 py-1 text-sm font-semibold text-[#1a1214]`}>{t}</li>
             ))}
           </ul>
-          <Button asChild className="mt-6"><a href="contact.html">Let's Talk!</a></Button>
+          <a className="btn btn-primary btn-magnet mt-6" href="contact.html">Let's Talk!</a>
         </div>
       </section>
 
