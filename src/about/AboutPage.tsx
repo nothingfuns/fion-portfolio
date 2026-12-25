@@ -137,7 +137,7 @@ export function AboutPage() {
       </section>
 
       <section className="mt-16 flex flex-col items-center gap-4 pb-6">
-        <Button asChild><a href="/assets/Goy Kai Xuan_Resume_UX.pdf" download>Download resume</a></Button>
+        <Button asChild><a href="/assets/Goy%20Kai%20Xuan_Resume.pdf" download>Download resume</a></Button>
       </section>
       </div>
     </div>
