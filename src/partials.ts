@@ -24,14 +24,14 @@ function siteHeader(active) {
   return `
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="container">
-      <a class="logo" href="${ROOT}index.html">FION</a>
+      <a class="logo" href="${ROOT}index.html" aria-label="Fion, product designer: home"><span class="logo-mark">Fion</span><span class="logo-role">Product Designer</span></a>
       <nav class="nav-links" id="nav-links">
         ${NAV_INK}
         ${link(ROOT + 'index.html', 'Home', 'home')}
         ${link(ROOT + 'projects.html', 'Projects', 'projects')}
         ${link(ROOT + 'about.html', 'About Me', 'about')}
         ${link(ROOT + 'contact.html', 'Contact', 'contact')}
-
+        <a href="${ROOT}assets/Goy%20Kai%20Xuan_Resume.pdf" download style="--i:${i++}"><span class="nav-label">Resume</span>${NAV_DOODLE}</a>
       </nav>
       <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
       <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
@@ -193,8 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const header = document.getElementById('site-header');
   if (header) {
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 8);
-    }, { passive: true });
+    // see-through on the paper at the top of the page; frosted with a border once you scroll
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 });

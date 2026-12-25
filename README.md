@@ -13,7 +13,7 @@ Static files (images, resume PDF, CNAME, logos) live in `public/`.
 - **New case study** → follow [docs/CASE-STUDY-GUIDE.md](docs/CASE-STUDY-GUIDE.md) and copy `projects/_template.html`.
 - **Change nav or footer/contact info** → edit `src/partials.ts` once; every page picks it up.
 - **Swap an image** → drop a new file into `assets/images/` and update the path.
-- **Resume download**: the About page button points to `public/assets/Goy Kai Xuan_Resume_UX.pdf`; replace that file to update it.
+- **Resume download**: the About page button points to `public/assets/Goy Kai Xuan_Resume.pdf` (so does the Resume link in the top bar); replace that file to update it.
 - Several sections still use dashed placeholder boxes (sketches, moodboards, process shots) — export those from Figma and swap them in the same way as other images.
 
 ## Home hero (orbiting pages + mascot)
