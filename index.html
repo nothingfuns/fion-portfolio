@@ -65,7 +65,7 @@
         <!-- previous long subtext:
         I'm a designer who is interested in making products intuitive, accessible and aesthetically pleasing in a way that integrates seamlessly into your everyday routine. -->
         <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html">Let's Talk!</a>
+          <a class="btn btn-primary btn-magnet" href="contact.html">Let's Talk!</a>
   
       </div>
     </div>
@@ -73,14 +73,14 @@
     <div class="hero-stack" aria-label="Selected projects">
       <div class="hs-a">
         <a class="hs-card c2" href="projects/ospace.html" style="--r:3deg; --z:1; --d:.4s; --depth:.8; --fx:0px; --fy:-14px; --fr:2deg; --fl:7s"><span class="tape" aria-hidden="true"></span><img src="assets/images/web/hero-ospace.webp" alt="" width="720" height="540"><b>ö.Space</b></a>
-        <a class="hs-card c3" href="projects/firstdate.html" style="--r:-3deg; --z:2; --d:.5s; --depth:1.1; --fx:22px; --fy:6px; --fr:-2deg; --fl:9s"><span class="tape" aria-hidden="true"></span><img src="assets/images/web/hero-firstdate.webp" alt="" width="720" height="540"><b>FirstDate</b></a>
+        <a class="hs-card c1" href="projects/firstdate.html" style="--r:-3deg; --z:2; --d:.5s; --depth:1.1; --fx:22px; --fy:6px; --fr:-2deg; --fl:9s"><span class="tape" aria-hidden="true"></span><img src="assets/images/web/hero-firstdate.webp" alt="" width="720" height="540"><b>FirstDate</b></a>
       </div>
       <div class="hs-b">
-        <a class="hs-card c1" href="projects/pip.html" style="--r:-6deg; --z:1; --d:.3s; --depth:.6; --fx:-22px; --fy:8px; --fr:-2deg; --fl:8s"><span class="tape" aria-hidden="true"></span><img src="assets/images/orbit/thumb-ev.webp" alt="" width="720" height="540"><b>EV charging</b></a>
         <div class="hs-note"><span class="tape" aria-hidden="true"></span><span class="hs-hi">Hi!</span><p>I'm Fion. Pull up a chair and look around.</p></div>
       </div>
-      <!-- Hero cards removed from the desk:
-      Robot (projects/robotic-mediator.html, assets/images/orbit/thumb-flowerRobot.webp) -->
+      <!-- Hero cards removed from the desk (two client projects only; FirstDate now sits where EV charging was):
+      Robot (projects/robotic-mediator.html, assets/images/orbit/thumb-flowerRobot.webp)
+      <a class="hs-card c1" href="projects/pip.html" style="--r:-6deg; --z:1; --d:.3s; --depth:.6; --fx:-22px; --fy:8px; --fr:-2deg; --fl:8s"><span class="tape" aria-hidden="true"></span><img src="assets/images/orbit/thumb-ev.webp" alt="" width="720" height="540"><b>EV charging</b></a> -->
     </div>
     <!-- orbit animation paused (see src/orbit.ts):
     <div class="orbit-label" aria-hidden="true"></div>
@@ -137,7 +137,8 @@
         Projects
         <img class="mascot-rest" src="assets/images/mascot/lying.png" width="153" height="125" alt="" aria-hidden="true">
       </h2>
-      <div class="project-list" id="project-list"></div>
+      <div class="project-list" id="project-list" data-limit="3"></div>
+      <p class="see-all"><a class="btn btn-outline" href="projects.html">See all projects</a></p>
     </div>
   </section>
 

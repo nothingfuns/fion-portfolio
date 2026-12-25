@@ -6,6 +6,12 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 
+/* Tailwind's own .container (breakpoint widths up to 96rem) would override the site's 1180px one,
+   making the header and footer wider here than on every other page. Pin it back to the site width. */
+@layer utilities {
+  .container { width: auto; max-width: var(--max-width); margin-inline: auto; padding-inline: var(--gutter); }
+}
+
 @layer base {
   /* the legacy sheet styles bare <button>s; neutralise so shadcn utilities start clean */
   #about-root button { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }

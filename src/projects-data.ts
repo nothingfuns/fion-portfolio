@@ -28,15 +28,6 @@ const PROJECTS: { title: string; description: string; tags?: string[]; image: st
     link: 'projects/firstdate.html'
   },
   {
-    title: '66 Days',
-    description: 'Budgeting apps lose people to manual logging. I designed and built the front end of a low-friction app that keeps them going.',
-    tags: ['UX research', 'UI design', 'Front-end code', 'Usability testing'],
-    image: 'assets/images/web/thumb-66days.webp',
-    small: 'assets/images/web/thumb-66days-480.webp',
-    color: 'butter',
-    link: 'projects/66-days.html'
-  },
-  {
     title: 'Robot vs. Digital Feedback in the Classroom',
     description: 'Shy students rarely speak up. We tested a robot that gives teachers live feedback from the room.',
     tags: ['UX research', 'Prototyping', 'Hardware', 'Usability testing'],
@@ -44,6 +35,15 @@ const PROJECTS: { title: string; description: string; tags?: string[]; image: st
     small: 'assets/images/web/thumb-flowerRobot-480.webp',
     color: 'mint',
     link: 'projects/robotic-mediator.html'
+  },
+  {
+    title: '66 Days',
+    description: 'Budgeting apps lose people to manual logging. I designed and built the front end of a low-friction app that keeps them going.',
+    tags: ['UX research', 'UI design', 'Front-end code', 'Usability testing'],
+    image: 'assets/images/web/thumb-66days.webp',
+    small: 'assets/images/web/thumb-66days-480.webp',
+    color: 'butter',
+    link: 'projects/66-days.html'
   },
   {
     title: 'Redesigning EV Charging',
@@ -75,7 +75,9 @@ function renderProjects() {
   // (h3 on the home page, h2 on projects.html) — set via data-heading.
   const h = list.dataset.heading || 'h3';
 
-  list.innerHTML = PROJECTS.map(p => `
+  // data-limit (home page) shows only the first N; the projects page shows them all
+  const limit = Number(list.dataset.limit) || PROJECTS.length;
+  list.innerHTML = PROJECTS.slice(0, limit).map(p => `
     <article class="project-card" style="--c: var(--${p.color || 'accent'});${p.link ? '' : ' opacity: 0.85;'}">
       <div class="project-media ${p.image ? '' : 'placeholder'}">
         ${p.image 
