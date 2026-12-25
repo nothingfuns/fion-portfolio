@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- TEMPLATE: copy to projects/<slug>.html and add 'projects/<slug>' to pages in vite.config.ts.
+     Rules: docs/CASE-STUDY-GUIDE.md. This file is not in vite pages, so it never ships. -->
+<title>TODO Project — Case Study — Fion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="../css/style.css">
+<script>try{if(sessionStorage.getItem('fion-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wipe-pending')}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-header" id="site-header" data-active=""></header>
+
+<!-- .fd = case-study system. Add a palette class next to it (e.g. "fd os") if you make one. -->
+<main id="main" class="fd" data-mood="blend">
+  <section class="case-hero" id="start" data-chapter="start" data-mood="blend">
+    <div class="case-hero-bg" style="background-image:url('../assets/images/web/TODO-hero.webp'); background-color:#151517; filter:blur(10px); transform:scale(1.08);"></div>
+    <div class="container case-narrow">
+      <h1 class="case-title">TODO Project</h1>
+      <p class="case-subtitle">TODO: what it is, in one sentence. Then my part: I led…, designed…, built….</p>
+      <div class="hero-links">
+        <a class="btn btn-primary hero-link" href="TODO" target="_blank" rel="noopener">Try the prototype<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+      <dl class="strip dog-ear">
+        <div><dt>Role</dt><dd>TODO</dd></div>
+        <div><dt>Code</dt><dd>TODO (or Company)</dd></div>
+        <div><dt>Timeframe</dt><dd>TODO</dd></div>
+        <div><dt>Team</dt><dd>TODO</dd></div>
+      </dl>
+      <!-- tags: fixed vocabulary only, see guide section 4 -->
+      <ul class="project-tags" aria-label="Skills"><li class="t-mint">UX research</li><li class="t-butter">UI design</li><li class="t-peri">Front-end code</li></ul>
+    </div>
+  </section>
+
+  <nav class="story-nav" aria-label="Case study chapters">
+    <ol>
+      <li><a href="#start"><span class="rail-label">Start</span></a></li>
+      <li><a href="#problem"><span class="rail-label">Problem</span></a></li>
+      <li><a href="#design"><span class="rail-label">Design</span></a></li>
+      <li><a href="#testing"><span class="rail-label">Testing</span></a></li>
+      <li><a href="#ai"><span class="rail-label">AI process</span></a></li>
+      <li><a href="#process"><span class="rail-label">Process</span></a></li>
+      <li><a href="#results"><span class="rail-label">Results</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="case-section reveal" data-chapter="start" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">What I Owned</h2>
+      <ul class="notes owned">
+        <li class="note" style="--r:-2deg; --y:0px"><span class="tape" aria-hidden="true"></span><h3>Lead</h3>
+          <ul><li>TODO</li><li>TODO</li></ul></li>
+        <li class="note" style="--r:1.5deg; --y:18px; --d:.12s"><span class="tape" aria-hidden="true"></span><h3>Research</h3>
+          <ul><li>TODO</li><li>TODO</li></ul></li>
+        <li class="note" style="--r:-1deg; --y:6px; --d:.24s"><span class="tape" aria-hidden="true"></span><h3>Design &amp; build</h3>
+          <ul><li>TODO</li><li>TODO</li></ul></li>
+      </ul>
+      <p class="statement">&ldquo;TODO one line on how I worked, with <span class="mark">the key idea</span> marked.&rdquo;</p>
+      <p class="source">TODO: what backs it up (e.g. a survey, two rounds of testing).</p>
+    </div>
+  </section>
+
+  <section class="case-section reveal" id="problem" data-chapter="problem" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">TODO A Heading That Makes a Claim</h2>
+      <p class="lead">TODO: the user's problem in one sentence.</p>
+      <ul class="stats">
+        <li><b>0<small>/0</small></b><span>TODO finding</span></li>
+        <li><b>0<small>/0</small></b><span>TODO finding</span></li>
+        <li><b>0<small>/0</small></b><span>TODO finding</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>TODO one short line that leads into the next part.</p></div>
+
+  <section class="case-section reveal" id="design" data-chapter="design" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">TODO What I Changed, and Why</h2>
+      <p class="lead">TODO</p>
+      <div class="shots two">
+        <figure class="polaroid" style="--r:-2deg">
+          <div class="frame"><div class="shot" tabindex="0" role="group" aria-label="Before: TODO"><img src="../assets/images/web/TODO-before.webp" alt="TODO: what is on the screen" width="1200" height="800" loading="lazy" decoding="async"></div><button type="button" class="zoom enlarge" aria-label="Enlarge: Before"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+          <figcaption>Before</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg; --d:.12s">
+          <div class="frame"><div class="shot" tabindex="0" role="group" aria-label="After: TODO"><img src="../assets/images/web/TODO-after.webp" alt="TODO: what is on the screen" width="1200" height="800" loading="lazy" decoding="async"></div><button type="button" class="zoom enlarge" aria-label="Enlarge: After"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+          <figcaption>After</figcaption>
+        </figure>
+      </div>
+      <div class="sheet two-col dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <div>
+          <h3>What we heard</h3>
+          <ul><li>TODO</li><li>TODO</li></ul>
+        </div>
+        <div>
+          <h3>What I changed</h3>
+          <ul><li>TODO</li><li>TODO</li></ul>
+        </div>
+      </div>
+      <div class="subsection">
+        <h3>TODO Ideas we tried</h3>
+        <ul class="stickers">
+          <li class="sticker">TODO</li>
+          <li class="sticker">TODO</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" id="testing" data-chapter="testing" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">TODO From Notes to a Fix List</h2>
+      <p class="lead">TODO: method, how many people, what came out of it.</p>
+      <ul class="stats two">
+        <li><b>0<small>/0</small></b><span>TODO</span></li>
+        <li><b>0<small>/0</small></b><span>TODO</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-section reveal" id="ai" data-chapter="ai" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">How I Used AI</h2>
+      <p class="lead">TODO: what AI did vs. what I decided. Only claim what really happened.</p>
+      <div class="sheet ruled dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <ul>
+          <li><b>Ideas</b><span>TODO</span></li>
+          <li><b>Build</b><span>TODO</span></li>
+          <li><b>Checks</b><span>TODO: what I reviewed and changed</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" id="process" data-chapter="process" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">TODO How I Ran It</h2>
+      <div class="subsection">
+        <h3>My TODO months</h3>
+        <ol class="timeline">
+          <li><span class="n">1</span><span class="t">TODO</span></li>
+          <li><span class="n">2</span><span class="t">TODO</span></li>
+          <li><span class="n">3</span><span class="t">TODO</span></li>
+        </ol>
+      </div>
+      <div class="sheet two-col dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <div>
+          <h3>What we cut, and why</h3>
+          <ul><li>TODO</li></ul>
+        </div>
+        <div>
+          <h3>Next steps</h3>
+          <ul><li>TODO</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" id="results" data-chapter="results" data-mood="blend">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">See It for Yourself</h2>
+      <p class="hint"><a href="TODO" target="_blank" rel="noopener">Open the live site<span class="sr-only"> (opens in a new tab)</span></a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script>const ROOT = '../';</script>
+<script type="module" src="/src/partials.ts"></script>
+<script type="module" src="/src/transition.ts"></script>
+<script type="module" src="/src/firstdate.ts"></script>
+</body>
+</html>

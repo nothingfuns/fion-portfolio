@@ -2,13 +2,11 @@ import { useEffect, useState } from 'react';
 
 // mark = solid marker stroke drawn in once typing finishes
 const BIO: { t: string; mark?: 'butter' | 'mint' | 'peri' }[] = [
-  { t: 'I’m a product and UX designer passionate about ' },
+  { t: 'I’m a product designer who turns ideas into things people can use. I research, design and build them myself with AI, then test them with real users. I care about ' },
   { t: 'quiet, thoughtful interactions', mark: 'butter' },
-  { t: '—products that are ' },
+  { t: ' and products that are ' },
   { t: 'accessible', mark: 'butter' },
-  { t: ', ' },
-  { t: 'visually balanced' },
-  { t: ', and simple enough to disappear into your daily routine.' },
+  { t: ' and simple enough to disappear into your day.' },
 ];
 const BIO_TEXT = BIO.map(s => s.t).join('');
 const TOTAL = BIO_TEXT.length;
