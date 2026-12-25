@@ -2028,6 +2028,8 @@ html.js-drop .flow-title { transition-delay: 0.12s; }
 .os .case-title.os-logo { max-width: 16ch; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; }
 .os .os-logo em { font-style: italic; color: #6b7350; }
 .os .case-subtitle strong { color: var(--text); }
+.case-subtitle a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.case-subtitle a:hover, .case-subtitle a:focus-visible { color: var(--fdpink, var(--accent)); }
 .os .os-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; align-items: start; width: 100%; margin: 44px 0 0; padding: 0; list-style: none; }
 .os .os-links li::before { display: none; }
 .os .os-links a { display: flex; flex-direction: column; padding-bottom: 16px; color: #3a2e27; text-decoration: none; }
