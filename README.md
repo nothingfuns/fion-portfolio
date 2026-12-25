@@ -9,10 +9,11 @@ Static files (images, resume PDF, CNAME, logos) live in `public/`.
 ## Editing content
 
 - **Add/remove/reorder a project** → edit the `PROJECTS` array in `src/projects-data.ts`. The homepage card list re-renders automatically.
-- **Add/edit a job or education entry** → edit `EXPERIENCE` / `EDUCATION` in `src/about/data.ts`.
+- **Add/edit a job or education entry** → edit `WORK` / `EDUCATION` in `src/about/data.ts`.
+- **New case study** → follow [docs/CASE-STUDY-GUIDE.md](docs/CASE-STUDY-GUIDE.md) and copy `projects/_template.html`.
 - **Change nav or footer/contact info** → edit `src/partials.ts` once; every page picks it up.
 - **Swap an image** → drop a new file into `assets/images/` and update the path.
-- **Resume download**: add your actual PDF as `assets/Fion-Resume.pdf` (the button on the about page already points there).
+- **Resume download**: the About page button points to `public/assets/Goy Kai Xuan_Resume_UX.pdf`; replace that file to update it.
 - Several sections still use dashed placeholder boxes (sketches, moodboards, process shots) — export those from Figma and swap them in the same way as other images.
 
 ## Home hero (orbiting pages + mascot)

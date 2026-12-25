@@ -75,7 +75,7 @@ export function AboutPage() {
         <div>
           <HeroText />
           <ul className="mt-6 flex flex-wrap gap-2 max-sm:justify-center">
-            {[['UI/UX', 'bg-butter -rotate-1'], ['Product design', 'bg-peri rotate-1'], ['Graphic design', 'bg-mint -rotate-[0.5deg]']].map(([t, c]) => (
+            {[['Product design', 'bg-butter -rotate-1'], ['Prototyping in code', 'bg-peri rotate-1'], ['AI workflows', 'bg-mint -rotate-[0.5deg]']].map(([t, c]) => (
               <li key={t} className={`${c} rounded-[3px] px-3 py-1 text-sm font-semibold text-[#1a1214]`}>{t}</li>
             ))}
           </ul>

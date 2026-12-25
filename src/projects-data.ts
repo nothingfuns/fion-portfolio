@@ -1,10 +1,18 @@
 export {};
 // Add / edit / reorder projects here — the homepage renders
 // this list automatically, nothing else needs to change.
-const PROJECTS = [
+// Skill tags: one fixed vocabulary, colour by kind (design / build / research). See docs/CASE-STUDY-GUIDE.md.
+const TAG_KIND: Record<string, string> = {
+  'UI design': 'butter', 'Industrial design': 'butter', '3D modelling': 'butter', 'Prototyping': 'butter',
+  'Front-end code': 'peri', 'AI workflow': 'peri', 'Hardware': 'peri',
+  'UX research': 'mint', 'Usability testing': 'mint', 'Accessibility': 'mint',
+};
+
+const PROJECTS: { title: string; description: string; tags?: string[]; image: string | null; small?: string; color?: string; link: string | null }[] = [
   {
     title: 'ö.Space',
-    description: 'Your space, thoughtfully composed: a web app for planning a home with movable, modular walls, from floor plan to 3D walk-through to a priced order.',
+    description: 'Planning a home with movable walls was hard to picture. As design lead and developer, I helped build a web app from floor plan to 3D walk-through to a priced order.',
+    tags: ['UX research', 'UI design', 'Front-end code', 'AI workflow'],
     image: 'assets/images/web/thumb-ospace.webp',
     small: 'assets/images/web/thumb-ospace-480.webp',
     color: 'mint',
@@ -12,7 +20,8 @@ const PROJECTS = [
   },
   {
     title: 'FirstDate',
-    description: "Redesigning the homepage of GovTech's dating app pilot to carry the seriousness of a government-backed site while feeling approachable, so it attracts serious daters.",
+    description: "GovTech's dating pilot needed to feel trustworthy yet warm. I designed the homepage, tested two concepts, and it went live.",
+    tags: ['UX research', 'UI design', 'Usability testing', 'Accessibility'],
     image: 'assets/images/web/thumb-firstdate.webp',
     small: 'assets/images/web/thumb-firstdate-480.webp',
     color: 'accent',
@@ -20,7 +29,8 @@ const PROJECTS = [
   },
   {
     title: '66 Days',
-    description: 'A low-friction budgeting app designed to reduce manual logging and user drop-off.',
+    description: 'Budgeting apps lose people to manual logging. I designed and built the front end of a low-friction app that keeps them going.',
+    tags: ['UX research', 'UI design', 'Front-end code', 'Usability testing'],
     image: 'assets/images/web/thumb-66days.webp',
     small: 'assets/images/web/thumb-66days-480.webp',
     color: 'butter',
@@ -28,7 +38,8 @@ const PROJECTS = [
   },
   {
     title: 'Robot vs. Digital Feedback in the Classroom',
-    description: 'Using an embodied robot mediator to help educators gain real-time situational awareness and connect with shy or reserved learners.',
+    description: 'Shy students rarely speak up. We tested a robot that gives teachers live feedback from the room.',
+    tags: ['UX research', 'Prototyping', 'Hardware', 'Usability testing'],
     image: 'assets/images/web/thumb-flowerRobot.webp',
     small: 'assets/images/web/thumb-flowerRobot-480.webp',
     color: 'mint',
@@ -36,7 +47,8 @@ const PROJECTS = [
   },
   {
     title: 'Redesigning EV Charging',
-    description: 'A mobile, autonomous charging pod designed to decouple EV charging from fixed parking bays.',
+    description: 'EV charging is tied to fixed bays. We designed a mobile charging pod that comes to the car.',
+    tags: ['UX research', 'Industrial design', '3D modelling'],
     image: 'assets/images/web/thumb-ev.webp',
     color: 'peri',
     link: 'projects/pip.html'
@@ -72,6 +84,7 @@ function renderProjects() {
       </div>
       <div>
         <${h} class="project-title">${p.title}</${h}>
+        ${p.tags ? `<ul class="project-tags" aria-label="Skills">${p.tags.map(t => `<li class="t-${TAG_KIND[t] || 'butter'}">${t}</li>`).join('')}</ul>` : ''}
         <p class="project-desc">${p.description}</p>
         ${p.link
           ? `<a class="btn btn-outline" href="${ROOT}${p.link}">Read More...</a>`

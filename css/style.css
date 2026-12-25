@@ -362,6 +362,13 @@ h3.h4 { font-size: 1em; }
 
 .project-title { font-size: 1.5rem; margin-bottom: 12px; }
 .project-desc { color: var(--text-dim); margin-bottom: 20px; max-width: 52ch; }
+/* skill tags: one fixed vocabulary (docs/CASE-STUDY-GUIDE.md); colour by kind via the tag text */
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.project-tags li { padding: 3px 10px; border-radius: 3px; background: var(--butter, #ffd966); color: #1a1214; font-size: 0.8rem; font-weight: 600; }
+.project-tags li::before { display: none; }
+.project-tags .t-peri { background: var(--peri, #8c9bff); }
+.project-tags .t-mint { background: var(--mint, #8fe3b5); }
+.case-hero .project-tags { justify-content: center; margin: 22px 0 0; }
 
 /* ---------- About teaser (home) ---------- */
 .about-teaser {
@@ -1941,14 +1948,8 @@ html.js-reveal .fd .reveal:not(.is-in) .mark { background-size: 0% 100%; color: 
 .hero-copy-cell .hero-copy { margin: 0; max-width: 28ch; text-shadow: none; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.05rem, 1.7vw, 1.35rem); line-height: 1.5; color: var(--text-dim); }
 .hero-copy-cell .hero-copy .hl { background: none; padding: 0; margin: 0; color: var(--text); font-weight: 600; }
 .hero-copy-cell .hero-actions { justify-content: flex-start; margin-top: 32px; }
-/* "Make Sense": gradient block whose colours follow the role word (src/typing.ts sets data-role) */
-@property --g1 { syntax: '<color>'; inherits: true; initial-value: #f99094; }
-@property --g2 { syntax: '<color>'; inherits: true; initial-value: #ffb199; }
-.orbit-heading { --g1: #f99094; --g2: #ffb199; transition: --g1 0.9s ease, --g2 0.9s ease; }
-.orbit-heading[data-role="1"] { --g1: #ffd966; --g2: #ffe9a0; }
-.orbit-heading[data-role="2"] { --g1: #8fe3b5; --g2: #c3f2d8; }
-.orbit-heading .accent-line { background: linear-gradient(105deg, var(--g1), var(--g2)); }
-.role.editing::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: text-bottom; background: var(--text); animation: type-blink 1s steps(1) infinite; }
+/* hero accent block */
+.orbit-heading .accent-line { background: linear-gradient(105deg, #f99094, #ffb199); }
 
 .hero-stack { display: contents; perspective: 900px; }
 .hs-a, .hs-b { position: relative; z-index: 1; }

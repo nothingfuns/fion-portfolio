@@ -18,10 +18,11 @@ export const WORK: Entry[] = [
     id: 'ospace', org: 'ö.Space (SUTD Spatial Design Studio)', place: 'Singapore',
     dates: 'Sep – Dec 2026', title: 'Product & Design Lead, Developer',
     bullets: [
+      'Wrote 60 of 184 pull requests, including the sight-line (isovist) feature and UI-to-backend integration, and introduced sprints with a code freeze 2 weeks before the showcase, so we shipped without a single all-nighter.',
+      'Built with AI in a planned way: Sonnet for most work, Haiku for simple tasks, Opus for hard problems like the wall mechanism and the layout algorithm. Planned before coding so 3 parallel sessions never clashed, and never needed extra tokens.',
       'Co-led an end-to-end B2C web app for planning homes with ö.Space’s modular, movable walls, from 2D layout editing and 3D visualisation to a client quotation, owning discovery, USP, branding, testing, front-end code and the final pitch.',
       'Designed an interactive landing page around the movable-wall USP, and unified the UI with ö.Space’s warm palette, subtle glassmorphism and a ShadCN design system, keeping AI use lean to limit the client’s running costs.',
       'Ran a user survey and 2 rounds of usability testing; insights led us to pivot my layout-suggestion algorithm into drag-and-drop space templates, and to cut copy, group actions and add a guided walkthrough.',
-      'Wrote 60 of 184 pull requests, including the sight-line (isovist) feature and UI-to-backend integration, and introduced sprints with a code freeze 2 weeks before the showcase, so we shipped without a single all-nighter.',
     ],
     link: { href: 'projects/ospace.html', label: 'Read the case study' },
   },
@@ -31,6 +32,7 @@ export const WORK: Entry[] = [
     bullets: [
       'Designed and shipped the pilot landing page in collaboration with 2 design interns, establishing an end-to-end visual direction tailored to 3 responsive breakpoints (desktop, tablet, and mobile).',
       'Refined content strategy and microcopy to transition value propositions from feature-heavy descriptions to clear, benefit-driven messaging for a broader audience.',
+      'Used Figma Make to turn ideas into interactive prototypes from references, so we could try more directions before committing.',
       'Conducted guerrilla usability testing comparing two divergent design concepts to validate user comprehension, brand resonance, and aesthetic alignment.',
       'Enforced WCAG accessibility compliance across the interface, systematically auditing color contrast ratios and interactive patterns (e.g., keyboard-navigable accordions).',
       'Conducted QA desk checks alongside developers, resolving visual and functional discrepancies between Figma specifications and the staging environment prior to release.',
@@ -41,9 +43,9 @@ export const WORK: Entry[] = [
     id: 'git', org: 'GovTech Girls-In-Tech Program', place: 'Singapore',
     dates: 'May 2026 – Aug 2026', title: 'UX Designer',
     bullets: [
-      'Migrated and modernized a web portfolio from Google Sites to a custom Figma-based solution to overcome structural rigidity and improve the loading performance of media-heavy pages.',
+      'Rebuilt my portfolio from Google Sites: designed it in Figma, coded it with AI, then refined the microinteractions by trying ideas out with AI.',
       'Built a design system with reusable components, utilizing Auto Layout with dynamic constraints to ensure scalable and consistent interface construction.',
-      'Optimized design workflow by integrating AI tools to accelerate ideation and asset generation.',
+      'Moved from static mockups to coded prototypes, so layout, motion and loading speed could be tested in the browser.',
     ],
   },
   {
