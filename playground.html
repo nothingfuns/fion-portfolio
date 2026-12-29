@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground: Can AI Learn What Makes a Café Special? | Fion</title>
+<meta name="description" content="A personal experiment: teaching AI to notice what makes a place different before it designs a page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css">
+<!-- page wipe: arrive covered if we came from a wipe (js/transition.js) -->
+<script>try{if(sessionStorage.getItem('fion-wipe')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('wipe-pending')}catch(e){}</script>
+</head>
+<body>
+
+<header class="site-header" id="site-header" data-active=""></header>
+
+<!-- Reuses the case-study styles (.fd) with the warm ö.Space palette (.os). -->
+<main id="main" class="fd os" data-mood="walnut">
+  <section class="case-hero" data-mood="walnut">
+    <div class="container case-narrow">
+      <p class="source">Playground</p>
+      <h1 class="case-title">Can AI Learn What Makes a Café Special?</h1>
+      <p class="case-subtitle">AI can make a web page quickly, but the results often look the same. I wanted to see if I could teach it to notice what makes a place different.</p>
+      <p class="source">Personal experiment · Started December 2026 · Still testing</p>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="walnut">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Why Cafés</h2>
+      <p class="lead">Every café has its own character: the storefront, the logo, the food, the feel of the room. That makes them a good test. I picked cafés I like and used them as unofficial practice pieces.</p>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="clay">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">One Prompt at a Time</h2>
+      <p class="lead">I sent Claude a written brief, then kept correcting what came back. It took about 20 minutes to get something decent. I also had to resend the same file of instructions every time, which got annoying, and I could only work on one café at a time.</p>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="clay">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Teach It to Look First</h2>
+      <p class="lead"><span class="mark">Photos helped the most.</span> They showed what words missed: an unusual storefront, a wooden and relaxed feel, the colours in a logo, the food.</p>
+      <div class="subsection">
+        <p>So I turned my brief into a skill, which is a set of instructions Claude can reuse. Now it studies the photos first, picks out what is unique, and writes a plan. I check the plan before it designs anything.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="linen">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Same Café, Two Versions</h2>
+      <div class="shots two">
+        <figure class="polaroid" style="--r:-1.5deg">
+          <button type="button" class="zoom" aria-label="Enlarge: first version"><img src="assets/images/web/playground-first.webp" alt="First version: a white page with a black panel, a plain orange sign and a bright red Book a slot button" width="1280" height="560" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>First: it could be anywhere</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg; --d:.12s">
+          <button type="button" class="zoom" aria-label="Enlarge: final version"><img src="assets/images/web/playground-final.webp" alt="Final version: a soft grey wall with hand-drawn lettering, a wooden shelf, a small framed sign and a layered iced drink" width="1280" height="485" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Final: it feels like the place</figcaption>
+        </figure>
+      </div>
+      <p class="source">Name and location hidden.</p>
+      <div class="sheet two-col dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <div>
+          <h3>What was wrong</h3>
+          <ul><li>Colours didn't match the café's branding</li><li>Fonts were wrong for the place</li><li>Drawn elements looked poorly made</li></ul>
+        </div>
+        <div>
+          <h3>What changed</h3>
+          <ul><li>Browns and a soft grey wall, instead of black, white and red</li><li>Relaxed, hand-drawn lettering</li><li>A wooden shelf, a small sign and a layered drink</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="walnut">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Does It Work Every Time?</h2>
+      <p class="lead">Not yet. I tried two cafés at once. One turned out well, and <span class="mark">the other completely missed the mark</span>. Two tries aren't enough to know why, so I'm testing more.</p>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-mood="sage">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">What I've Learnt So Far</h2>
+      <div class="sheet ruled dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <ul>
+          <li><b>Look before designing</b><span>Good photos did more than a longer brief.</span></li>
+          <li><b>One good result isn't proof</b><span>The same instructions gave me one page I liked and one I didn't.</span></li>
+          <li><b>Taste is still my job</b><span>AI is quick at a first draft, but I decide whether it feels like the place.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script>const ROOT = '';</script>
+<script type="module" src="/src/partials.ts"></script>
+<script type="module" src="/src/transition.ts"></script>
+<script type="module" src="/src/firstdate.ts"></script>
+</body>
+</html>

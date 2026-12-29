@@ -53,7 +53,7 @@ function siteFooter(active) {
         <h2 class="footer-title">Thanks for stopping by.</h2>
       </div>` : `
       <div class="footer-signoff">
-        <h2 class="footer-title">Got something to build?</h2>
+        <h2 class="footer-title">Looking for a product designer?</h2>
         <a class="btn btn-primary btn-magnet" href="${ROOT}contact.html">Let's Talk!</a>
       </div>`;
   return `
