@@ -22,7 +22,7 @@
     <div class="case-hero-bg" style="background-image:url('../assets/images/web/os-hero.webp'); background-color:#3a2e27; filter:blur(10px); transform:scale(1.08);"></div>
     <div class="container case-narrow">
       <h1 class="case-title os-logo">ö.Space<span class="os-tag">Your space, <em>thoughtfully</em> composed.</span></h1>
-      <p class="case-subtitle">A web app for planning a home with movable, modular walls, from floor plan to 3D walk-through to a priced order. I co-led the product, designed most of the experience and built a third of the code. I <a href="#ai">built it with AI</a>, checking everything it made and keeping costs low.</p>
+      <p class="case-subtitle">What if your walls could move as your life changes? ö.Space makes walls that do. We built a web app that helps people plan with them, thoughtfully. I led product and design, and made a third of the pull requests. I <a href="#ai">built it with AI</a> and checked what it made.</p>
       <div class="hero-links">
         <a class="btn btn-primary hero-link" href="https://ospace.cloud.run/" target="_blank" rel="noopener">Try the prototype<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
@@ -41,32 +41,16 @@
       <li><a href="#start"><span class="rail-label">Start</span></a></li>
       <li><a href="#problem"><span class="rail-label">Problem</span></a></li>
       <li><a href="#landing"><span class="rail-label">Landing</span></a></li>
-      <li><a href="#quiz"><span class="rail-label">Quiz</span></a></li>
       <li><a href="#layouts"><span class="rail-label">Layouts</span></a></li>
       <li><a href="#sightlines"><span class="rail-label">Sight lines</span></a></li>
-      <li><a href="#testing"><span class="rail-label">Testing</span></a></li>
-      <li><a href="#polish"><span class="rail-label">Polish</span></a></li>
-      <li><a href="#process"><span class="rail-label">Process</span></a></li>
+      <li><a href="#quiz"><span class="rail-label">Quiz</span></a></li>
+      <li><a href="#testing"><span class="rail-label">Fixes</span></a></li>
+      <li><a href="#outcome"><span class="rail-label">Result</span></a></li>
+      <li><a href="#role"><span class="rail-label">My role</span></a></li>
       <li><a href="#ai"><span class="rail-label">AI process</span></a></li>
       <li><a href="#more"><span class="rail-label">More</span></a></li>
     </ol>
   </nav>
-
-  <section class="case-section reveal" data-chapter="start" data-mood="linen">
-    <div class="container case-narrow">
-      <h2 class="case-section-title">What I Owned</h2>
-      <ul class="notes owned">
-        <li class="note" style="--r:-2deg; --y:0px"><span class="tape" aria-hidden="true"></span><h3>Lead</h3>
-          <ul><li>Sprints and the timeline</li><li>A code freeze two weeks out</li><li>Keeping the business outcome in view</li><li>Accessibility and colour contrast</li></ul></li>
-        <li class="note" style="--r:1.5deg; --y:18px; --d:.12s"><span class="tape" aria-hidden="true"></span><h3>Research</h3>
-          <ul><li>A survey of 14 homeowners</li><li>Stakeholder and market research</li><li>Two quiz prototypes, and led UT1</li><li>Turned UT2 notes into a fix list</li></ul></li>
-        <li class="note" style="--r:-1deg; --y:6px; --d:.24s"><span class="tape" aria-hidden="true"></span><h3>Design &amp; build</h3>
-          <ul><li>The landing page</li><li>Layout-suggestion algorithm, then templates</li><li>Sight-line (isovist) algorithm</li><li>2D editor flow and wall snapping</li><li>Progress bar navigation</li><li>Local saving</li><li>Simpler 3D visualiser</li><li>ShadCN and glassmorphism</li><li>Wiring the UI to the backend</li></ul></li>
-      </ul>
-      <p class="statement">&ldquo;I wanted every idea backed by real users, so I pushed us to <span class="mark">test at every stage</span>.&rdquo;</p>
-      <p class="source">A survey, two rounds of usability testing and an expert review, in 4 months.</p>
-    </div>
-  </section>
 
   <section class="case-section reveal" id="problem" data-chapter="problem" data-mood="linen">
     <div class="container case-narrow">
@@ -77,17 +61,17 @@
         <li class="note" style="--r:1.5deg; --y:18px; --d:.12s"><span class="tape" aria-hidden="true"></span><h3>Up in 2 to 3 hours</h3><p>Two people can put up a wall in an afternoon.</p></li>
         <li class="note" style="--r:-1deg; --y:6px; --d:.24s"><span class="tape" aria-hidden="true"></span><h3>Move and refinish</h3><p>Shift walls as life changes, or swap only the finish: timber, felt, stone and more.</p></li>
       </ul>
-      <ul class="stats">
-        <li><b>11<small>/14</small></b><span>couldn't picture the result</span></li>
-        <li><b>8<small>/14</small></b><span>wanted the price first</span></li>
-        <li><b>0<small>/14</small></b><span>named a material. They described a feeling.</span></li>
+      <p class="statement">That freedom comes with a harder question: with so many ways to arrange a home, <span class="mark">how do you choose well?</span></p>
+      <ul class="stats two">
+        <li><b>11<small>/14</small></b><span>struggled to imagine, fit or measure their plan</span></li>
+        <li><b>0<small>/14</small></b><span>named a material. Half described a style or feeling.</span></li>
       </ul>
-      <p class="source">From my survey of 14 HDB homeowners.</p>
+      <p class="source">From a survey of 14 people who had renovated or planned to.</p>
       <div class="subsection">
         <h3>Who else is in the room</h3>
         <figure class="polaroid wide" style="--r:.6deg">
           <button type="button" class="zoom" aria-label="Enlarge: stakeholder map"><img src="../assets/images/web/os-stakeholders.webp" alt="Stakeholder map in rings around the ö.Space product: home buyers and family closest, then designers, the client's team, installers and electricians, then developers, HDB and fire-safety codes. A legend and an out-of-scope list sit beside it" width="2400" height="1963" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <figcaption>My stakeholder map</figcaption>
+          <figcaption>My stakeholder map. HDB is Singapore's public housing board.</figcaption>
         </figure>
         <ul>
           <li><strong>Buying is shared:</strong> people plan with a partner, family or a designer, so a plan has to be easy to share.</li>
@@ -95,16 +79,16 @@
           <li><strong>No tool does it all:</strong> Synaps, HomeByMe, IKEA and AI restylers each cover one step, and none knows a kit of wall parts.</li>
         </ul>
       </div>
-      <p class="statement">&ldquo;How might we make planning with ö.Space walls feel <span class="mark">easy and certain</span>, so anyone can compose a space that feels right?&rdquo;</p>
+      <p class="statement">How might we make planning with ö.Space walls feel <span class="mark">easy and certain</span>, so anyone can compose a space that feels right?</p>
     </div>
   </section>
 
-  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>First, people had to get the idea in seconds.</p></div>
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>First, people needed a reason to want walls that move.</p></div>
 
   <section class="case-section reveal" id="landing" data-chapter="landing" data-mood="clay">
     <div class="container case-narrow">
       <h2 class="case-section-title">A Landing Page That Sells the Idea</h2>
-      <p class="lead">The USP is walls that move. My first versions explained the hardware instead, so I <span class="mark">told the story of one home</span> changing over time.</p>
+      <p class="lead">My first versions explained how the walls work. People needed to see why they'd want them, so I <span class="mark">told the story of one home</span> changing over time.</p>
       <div class="shots two">
         <figure class="polaroid" style="--r:-1.5deg">
           <button type="button" class="zoom crop" aria-label="Enlarge: earlier landing page"><img src="../assets/images/web/os-landing-v1.webp" alt="Earlier landing page, 'Owall by Ospace': the headline 'More than a wall.' beside a small animation of walls, then a dark section taking the wall apart into six parts, and a brown call to action" width="1000" height="1644" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -142,12 +126,87 @@
     </div>
   </section>
 
-  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Next: turning a feeling into finishes.</p></div>
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Once they did, they had to decide where a new space could go.</p></div>
+
+  <section class="case-section reveal" id="layouts" data-chapter="layouts" data-mood="clay">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">My Algorithm, and Why I Replaced It</h2>
+      <p class="lead">A new space could be a study, a kids' room, a guest room or a corner to exercise. I built an algorithm that suggested where it could go. Then a tester tried to drag a suggestion somewhere else. People didn't just want an answer. <span class="mark">They wanted to try their own ideas.</span></p>
+      <p class="source">We tested twice: first the quiz with two people, then the whole app with three. ö.Space's designer reviewed it too.</p>
+      <div class="shots two">
+        <figure class="polaroid" style="--r:-1.5deg">
+          <button type="button" class="zoom" aria-label="Enlarge: suggested spots"><img src="../assets/images/web/os-spots.webp" alt="The first version: a suggested study highlighted on the plan with a long panel of details and options" width="1200" height="770" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Before: my suggestion engine</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg; --d:.12s">
+          <button type="button" class="zoom" aria-label="Enlarge: template spaces"><img src="../assets/images/web/os-templates.webp" alt="The new version: a Work area template dropped on the plan with a dashed outline showing where the desk and bookshelf fit" width="1200" height="847" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>After: drag-and-drop templates</figcaption>
+        </figure>
+      </div>
+      <div class="sheet two-col dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <div>
+          <h3>What the second test showed</h3>
+          <ul><li>Too rigid: the same tester wanted to turn a whole room into a study</li><li>&ldquo;Nook&rdquo; and &ldquo;knock down walls&rdquo; were confusing</li><li>Slow, and unreliable on small layouts</li><li>&ldquo;Virtual boundary&rdquo; was read as a whole room</li></ul>
+        </div>
+        <div>
+          <h3>What I built instead</h3>
+          <ul><li>Work, Sleep and Relax templates you drop anywhere</li><li>A dashed outline showing the floor each one needs</li><li>&ldquo;Virtual boundary&rdquo; renamed Zone Divider, with a simple diagram</li><li>Better snapping to walls and joints</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>But a new wall also changes what you can see from the sofa.</p></div>
+
+  <section class="case-section reveal" id="sightlines" data-chapter="sightlines" data-mood="sage">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">Making Sight Lines Make Sense</h2>
+      <p class="lead">I built a viewer you can drag around the plan to see what's visible from any spot. It looked cool, but it didn't tell people what to take away from it. So I tried two heat maps, one for privacy and one for how busy each area gets. They only made it more complicated, so I went back to <span class="mark">one viewer and one sentence</span>.</p>
+      <div class="shots two">
+        <figure class="polaroid" style="--r:-1.5deg">
+          <button type="button" class="zoom" aria-label="Enlarge: privacy and footfall heat maps"><img src="../assets/images/web/os-heatmaps.webp" alt="Two earlier heat maps: privacy in orange and footfall from quiet to busy" width="1400" height="619" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>Before: scores and two heat maps</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r:2deg; --d:.12s">
+          <button type="button" class="zoom" aria-label="Enlarge: movable viewer"><img src="../assets/images/web/os-viewer.webp" alt="A single movable Viewer icon with the area it can see shaded on the plan" width="1000" height="714" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          <figcaption>After: one viewer, one sentence</figcaption>
+        </figure>
+      </div>
+      <div class="sheet two-col dog-ear">
+        <span class="tape" aria-hidden="true"></span>
+        <div>
+          <h3>Why the heat maps didn't help</h3>
+          <ul><li>Privacy only checked the view from the middle of the living room, but people move around</li><li>Footfall guessed walking routes from room names and ignored the furniture</li><li>There was too much to read, and one tester didn't know the word &ldquo;isovist&rdquo;</li></ul>
+        </div>
+        <div>
+          <h3>What I changed</h3>
+          <ul><li>Removed both heat maps</li><li>One draggable viewer with a clearer icon</li><li>One plain sentence: &ldquo;The viewer can see 19 m², about 42% of your home&rdquo;</li></ul>
+        </div>
+      </div>
+      <div class="subsection">
+        <h3>Turning analysis into action</h3>
+        <p>When the app flags a stuffy room, I made it show a faint outline where a fan or aircon would help, so people place one in a click instead of guessing.</p>
+        <div class="shots two small">
+          <figure class="polaroid" style="--r:-1.5deg">
+            <button type="button" class="zoom" aria-label="Enlarge: fan hint"><img src="../assets/images/web/os-fan.webp" alt="A faint fan outline suggested in Bedroom 1, over the airflow map" width="438" height="609" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <figcaption>A suggested fan</figcaption>
+          </figure>
+          <figure class="polaroid" style="--r:2deg; --d:.12s">
+            <button type="button" class="zoom" aria-label="Enlarge: aircon suggestions"><img src="../assets/images/web/os-aircon.webp" alt="Faint aircon markers at the best spots along the walls of a work area" width="900" height="624" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <figcaption>Suggested aircon spots</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>With the layout settled, it was time to make it feel like home.</p></div>
 
   <section class="case-section reveal" id="quiz" data-chapter="quiz" data-mood="walnut">
     <div class="container case-narrow">
-      <h2 class="case-section-title">Two Quizzes, One Fair Test</h2>
-      <p class="lead">People described their home as &ldquo;calm&rdquo; or &ldquo;cosy&rdquo;, never &ldquo;oak&rdquo;. The style quiz had to bridge that gap, so I built two prototypes to find the right approach.</p>
+      <h2 class="case-section-title">Two Quizzes, and What Each Got Right</h2>
+      <p class="lead">People described their home as &ldquo;calm&rdquo; or &ldquo;cosy&rdquo;, never &ldquo;oak&rdquo;. The style quiz had to bridge that gap, so I built two prototypes to compare.</p>
       <div class="shots two">
         <figure class="polaroid" style="--r:-1.5deg">
           <button type="button" class="zoom" aria-label="Enlarge: Quiz A"><img src="../assets/images/web/os-quiz-a.webp" alt="Quiz A: 'I want my home to feel…' with five options, each with a colour swatch, including 'I'm not sure yet'" width="1100" height="786" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -174,122 +233,45 @@
       <div class="sheet ruled dog-ear">
         <span class="tape" aria-hidden="true"></span>
         <ul>
-          <li><b>Both were easy</b><span>Ease rated 1 and 1.8, where 1 is easiest.</span></li>
-          <li><b>Neither felt like them</b><span>Match to taste averaged 2.9 and 3.5. Nobody trusted the result.</span></li>
+          <li><b>Both were easy</b><span>Ease averaged 1 for A and 1.8 for B. 1 is best, 5 is worst.</span></li>
+          <li><b>Neither felt like them</b><span>Match to taste averaged 2.9 and 3.5 on the same scale. Neither gave a result they trusted.</span></li>
           <li><b>Too much to read</b><span>Both testers chose by the pictures and skipped the text.</span></li>
-          <li><b>Unclear words</b><span>&ldquo;Feature wall&rdquo; was read as a movable partition.</span></li>
+          <li><b>Unclear words</b><span>One tester read &ldquo;feature wall&rdquo; as a movable partition.</span></li>
         </ul>
       </div>
       <figure class="polaroid wide" style="--r:-.6deg">
         <button type="button" class="zoom" aria-label="Enlarge: the final quiz"><img src="../assets/images/web/os-quiz-final.webp" alt="Final quiz: 'What's already in your home?' with picture choices for the floor and the sofa" width="1200" height="653" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <figcaption>The merged quiz: A's quick flow, B's questions about your own home</figcaption>
       </figure>
-      <p class="statement">In UT2, all three testers finished it smoothly: <span class="mark">the least friction of any step</span>.</p>
+      <p class="statement">In the second test, all three testers finished it smoothly: <span class="mark">the least friction of any step</span>.</p>
     </div>
   </section>
 
-  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Then, a feature I built from scratch.</p></div>
-
-  <section class="case-section reveal" id="layouts" data-chapter="layouts" data-mood="clay">
-    <div class="container case-narrow">
-      <h2 class="case-section-title">My Algorithm, and Why I Replaced It</h2>
-      <p class="lead">I experimented with and built the layout-suggestion algorithm. It found up to three spots for a study or a nook, near windows and out of walkways. Testing showed people didn't want an answer. <span class="mark">They wanted control.</span></p>
-      <div class="shots two">
-        <figure class="polaroid" style="--r:-1.5deg">
-          <button type="button" class="zoom" aria-label="Enlarge: suggested spots"><img src="../assets/images/web/os-spots.webp" alt="The first version: a suggested study highlighted on the plan with a long panel of details and options" width="1200" height="770" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <figcaption>Before: my suggestion engine</figcaption>
-        </figure>
-        <figure class="polaroid" style="--r:2deg; --d:.12s">
-          <button type="button" class="zoom" aria-label="Enlarge: template spaces"><img src="../assets/images/web/os-templates.webp" alt="The new version: a Work area template dropped on the plan with a dashed outline showing where the desk and bookshelf fit" width="1200" height="847" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <figcaption>After: drag-and-drop templates</figcaption>
-        </figure>
-      </div>
-      <div class="sheet two-col dog-ear">
-        <span class="tape" aria-hidden="true"></span>
-        <div>
-          <h3>What UT2 showed</h3>
-          <ul><li>Too rigid: P1 tried to drag a suggestion, and wanted a whole room as a study</li><li>&ldquo;Nook&rdquo; and &ldquo;knock down walls&rdquo; confused people</li><li>Slow, and unreliable on small layouts</li><li>&ldquo;Virtual boundary&rdquo; was read as a whole room</li></ul>
-        </div>
-        <div>
-          <h3>What I built instead</h3>
-          <ul><li>Work, Sleep and Relax templates you drop anywhere</li><li>A dashed outline showing the floor each one needs</li><li>&ldquo;Virtual boundary&rdquo; renamed Zone Divider, with a simple diagram</li><li>Better snapping to walls and joints</li></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="case-section reveal" id="sightlines" data-chapter="sightlines" data-mood="sage">
-    <div class="container case-narrow">
-      <h2 class="case-section-title">Making Sight Lines Make Sense</h2>
-      <p class="lead">I experimented with and built the isovist algorithm: drag a viewer around the plan and see what someone standing there can see. It worked, but <span class="mark">nobody understood it</span>.</p>
-      <div class="shots two">
-        <figure class="polaroid" style="--r:-1.5deg">
-          <button type="button" class="zoom" aria-label="Enlarge: privacy and footfall heat maps"><img src="../assets/images/web/os-heatmaps.webp" alt="Two earlier heat maps: privacy in orange and footfall from quiet to busy" width="1400" height="619" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <figcaption>Before: scores and two heat maps</figcaption>
-        </figure>
-        <figure class="polaroid" style="--r:2deg; --d:.12s">
-          <button type="button" class="zoom" aria-label="Enlarge: movable viewer"><img src="../assets/images/web/os-viewer.webp" alt="A single movable Viewer icon with the area it can see shaded on the plan" width="1000" height="714" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <figcaption>After: one viewer, one sentence</figcaption>
-        </figure>
-      </div>
-      <div class="sheet two-col dog-ear">
-        <span class="tape" aria-hidden="true"></span>
-        <div>
-          <h3>What we heard</h3>
-          <ul><li>&ldquo;Isovist&rdquo; meant nothing to P2</li><li>The client said it needed &ldquo;a careful, study-like approach&rdquo;</li><li>The heat maps assumed everyone stands in one spot</li></ul>
-        </div>
-        <div>
-          <h3>What I changed</h3>
-          <ul><li>Removed both heat maps</li><li>One draggable viewer with a clearer icon</li><li>One plain sentence: &ldquo;The viewer can see 19 m², about 42% of your home&rdquo;</li></ul>
-        </div>
-      </div>
-      <div class="subsection">
-        <h3>Turning analysis into action</h3>
-        <p>When the app flags a stuffy room, I made it show a faint outline where a fan or aircon would help, so people place one in a click instead of guessing.</p>
-        <div class="shots two small">
-          <figure class="polaroid" style="--r:-1.5deg">
-            <button type="button" class="zoom" aria-label="Enlarge: fan hint"><img src="../assets/images/web/os-fan.webp" alt="A faint fan outline suggested in Bedroom 1, over the airflow map" width="438" height="609" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-            <figcaption>A suggested fan</figcaption>
-          </figure>
-          <figure class="polaroid" style="--r:2deg; --d:.12s">
-            <button type="button" class="zoom" aria-label="Enlarge: aircon suggestions"><img src="../assets/images/web/os-aircon.webp" alt="Faint aircon markers at the best spots along the walls of a work area" width="900" height="624" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-            <figcaption>Suggested aircon spots</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Then I turned the second test into a to-do list.</p></div>
+  <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>The quiz went smoothly. The rest of the app didn't.</p></div>
 
   <section class="case-section reveal" id="testing" data-chapter="testing" data-mood="walnut">
     <div class="container case-narrow">
-      <h2 class="case-section-title">From 36 Notes to a Fix List</h2>
-      <p class="lead">I sat in on UT2 and asked questions alongside the interviewer. Afterwards I sorted every note by priority and gave each fix an owner.</p>
+      <h2 class="case-section-title">36 Notes, Two Days</h2>
+      <p class="lead">The second test gave us 36 notes and about two days to act on them. We couldn't fix everything, so I <span class="mark">sorted them into priority and non-priority</span>.</p>
       <div class="sheet ruled dog-ear">
         <span class="tape" aria-hidden="true"></span>
         <ul>
-          <li><b>Nobody saw the price</b><span>It ended in a live quote, but P1 and P3 missed the running price. Move it where people look.</span></li>
-          <li><b>A steep learning curve</b><span>P2 asked for a game-style tutorial. We added a guided tour.</span></li>
-          <li><b>Too many words</b><span>Cut wordy copy and jargon like &ldquo;white flat&rdquo;. Add a tooltip where a term has to stay.</span></li>
-          <li><b>Hidden controls</b><span>Delete, flip-door and opacity only helped people who knew where to look.</span></li>
-          <li><b>A bug that wiped work</b><span>Switching looks in 3D reset every wall. I took this one.</span></li>
+          <li><b>Layout suggestions were too rigid</b><span>I replaced them with templates people can drag and drop.</span></li>
+          <li><b>Walls were hard to draw</b><span>I reworked the wall tool with another developer. Joints now click together, so walls stop landing in the wrong place.</span></li>
+          <li><b>The app was hard to learn</b><span>One tester asked for a game-style tutorial, so we added a guided tour.</span></li>
+          <li><b>There was too much to read</b><span>We cut long copy and jargon.</span></li>
+          <li><b>Some controls were hidden</b><span>Testers missed the opacity slider, so we put opacity controls at the top right of the plan.</span></li>
         </ul>
       </div>
-      <ul class="stats two">
-        <li><b>28<small>/36</small></b><span>findings addressed, at least in part</span></li>
-        <li><b>6<small>/14</small></b><span>editor findings fully fixed, still our weakest step</span></li>
-      </ul>
-      <p class="source">Each round had only 2 or 3 testers, so these show direction, not proof.</p>
     </div>
   </section>
 
   <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>The lesson every round: too much at once.</p></div>
 
-  <section class="case-section reveal" id="polish" data-chapter="polish" data-mood="clay">
+  <section class="case-section reveal" id="polish" data-chapter="testing" data-mood="clay">
     <div class="container case-narrow">
-      <h2 class="case-section-title">Simplifying the Editor and 3D View</h2>
-      <p class="lead">The first full version could do almost everything we planned, and it overwhelmed people. <span class="mark">Removing things helped.</span></p>
+      <h2 class="case-section-title">Simplifying the Whole App Flow</h2>
+      <p class="lead">The first full version could do almost everything we planned, and it overwhelmed people. So we <span class="mark">started taking things away</span>.</p>
       <div class="shots two">
         <figure class="polaroid" style="--r:-1.5deg">
           <button type="button" class="zoom" aria-label="Enlarge: editor before"><img src="../assets/images/web/os-editor-before.webp" alt="Earlier 2D editor with separate tabs for existing and new walls and a text-heavy sidebar, highlighted in red" width="1200" height="683" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -300,7 +282,7 @@
           <figcaption>After: one flow, one toolbar</figcaption>
         </figure>
       </div>
-      <div class="shots three">
+      <div class="shots two">
         <figure class="polaroid" style="--r:-2deg">
           <button type="button" class="zoom" aria-label="Enlarge: guided tutorial"><img src="../assets/images/web/os-tutorial.webp" alt="Tutorial popup over the toolbar: 'ö.Wall. Draws a new wall of ö.Wall panels: the part you buy.' Step 2 of 4." width="900" height="711" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           <figcaption>A guided tour</figcaption>
@@ -309,16 +291,12 @@
           <button type="button" class="zoom" aria-label="Enlarge: less text"><img src="../assets/images/web/os-lesstext.webp" alt="The Check and improve panel before and after: a long wordy list becomes two short items with one action each" width="900" height="673" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           <figcaption>Less text</figcaption>
         </figure>
-        <figure class="polaroid" style="--r:-1deg; --d:.24s">
-          <button type="button" class="zoom" aria-label="Enlarge: one-click styling"><img src="../assets/images/web/os-ai-populate.webp" alt="AI suggestions card 'Warm Oak' with Apply, Finishes only and See walls buttons" width="900" height="849" loading="lazy" decoding="async"><svg class="zi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6M10 7v6M7 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-          <figcaption>One click styles the home</figcaption>
-        </figure>
       </div>
       <div class="subsection">
         <ul>
           <li><strong>2D editor:</strong> I reordered the flow so the scale is set first and drawing walls is one flow, not two tabs.</li>
-          <li><strong>Wall snapping:</strong> I reworked how joints click together, so walls stop landing in the wrong place.</li>
-          <li><strong>3D visualiser:</strong> I cut the copy and simplified the steps. Now the app does the first pass, and people adjust it.</li>
+          <li><strong>3D visualiser:</strong> I cut the copy and simplified the steps.</li>
+          <li><strong>Forms:</strong> I added hints to the form fields and marked which ones are required or optional.</li>
           <li><strong>Navigation:</strong> I built the progress bar. Each stage's sub-steps only appear while you're in it, so the bar stays calm, and you can jump back to any step you've done.</li>
           <li><strong>Saving:</strong> I built saving in the browser. Every edit saves itself, a status shows &ldquo;Saving&rdquo;, &ldquo;Saved&rdquo; or &ldquo;Not saved&rdquo;, and nobody loses work by closing a tab.</li>
           <li><strong>Basic and Advanced:</strong> airflow and sight lines moved behind a switch, so beginners see only the essentials.</li>
@@ -327,7 +305,41 @@
     </div>
   </section>
 
-  <section class="case-section reveal" data-chapter="polish" data-mood="linen">
+  <section class="case-section reveal" id="outcome" data-chapter="outcome" data-mood="sage">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">How It Turned Out</h2>
+      <p class="lead">The quiz improved the most. In the first test, neither version gave people a result they trusted. After we rebuilt it, <span class="mark">all three testers in the second test finished it smoothly</span>.</p>
+      <ul class="stats two">
+        <li><b>28<small>/36</small></b><span>findings fixed or improved</span></li>
+        <li><b>6<small>/14</small></b><span>editor findings fully fixed</span></li>
+      </ul>
+      <p class="source">Each test had only 2 or 3 people, so these show direction, not proof.</p>
+      <div class="subsection">
+        <p>The second test also gave us 36 things to fix. We fixed or improved 28 of them. The editor still needs the most work, and we haven't tested the latest changes with users yet.</p>
+      </div>
+      <div class="subsection">
+        <p>The look carried beyond the app. The glass style I created set the tone for our presentation and report too, and our client said it &ldquo;looks crisp&rdquo;.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section reveal" id="role" data-chapter="role" data-mood="linen">
+    <div class="container case-narrow">
+      <h2 class="case-section-title">What I Worked On Most</h2>
+      <ul class="notes owned">
+        <li class="note" style="--r:-2deg; --y:0px"><span class="tape" aria-hidden="true"></span><h3>Lead &amp; research</h3>
+          <ul><li>Set up our sprints and timeline</li><li>Ran the survey</li><li>Built two quiz prototypes and led the first test</li></ul></li>
+        <li class="note" style="--r:1.5deg; --y:18px; --d:.12s"><span class="tape" aria-hidden="true"></span><h3>Look &amp; feel</h3>
+          <ul><li>Set up the ShadCN design system with ö.Space's branding</li><li>Kept every screen consistent</li><li>Created the glass-style accents</li></ul></li>
+        <li class="note" style="--r:-1deg; --y:6px; --d:.24s"><span class="tape" aria-hidden="true"></span><h3>Design &amp; build</h3>
+          <ul><li>The landing page, style quiz, and layout and sight-line tools</li><li>Refined the 2D editor's flow and tools</li><li>Simplified the 3D visualiser</li></ul></li>
+      </ul>
+      <p class="statement">I wanted every idea backed by real users, so I pushed us to <span class="mark">test at every stage</span>.</p>
+      <p class="source">I worked mostly on the front end. Teammates built the backend and led the 3D walk-through, realistic photos and one-click styling.</p>
+    </div>
+  </section>
+
+  <section class="case-section reveal" data-chapter="role" data-mood="linen">
     <div class="container case-narrow">
       <h2 class="case-section-title">One Look, Everywhere</h2>
       <p class="lead">The client wanted the calm of Aesop. I set up ShadCN with ö.Space's palette, so every screen, and our showcase video, felt the same.</p>
@@ -358,32 +370,19 @@
 
   <div class="bridge reveal"><span class="bridge-line" aria-hidden="true"></span><p>Behind all of it, a plan.</p></div>
 
-  <section class="case-section reveal" id="process" data-chapter="process" data-mood="sage">
+  <section class="case-section reveal" id="process" data-chapter="role" data-mood="sage">
     <div class="container case-narrow">
       <h2 class="case-section-title">Running It Like a Product</h2>
-      <p class="lead">I set the pace and kept us honest about what a real client would need after we left.</p>
+      <p class="lead">I set up our sprints, and we took turns running them. I also kept us thinking about what a real client would need after we left.</p>
       <div class="sheet ruled dog-ear">
         <span class="tape" aria-hidden="true"></span>
         <ul>
           <li><b>Design to code</b><span>I built mostly front end, plus the isovist and layout-suggestion algorithms. I wired the UI to the backend myself, then helped teammates integrate their parts so the flow stayed consistent.</span></li>
           <li><b>Business outcome</b><span>I pushed us to keep AI lean and fit ö.Space's own systems, so running costs stay low after handover.</span></li>
-          <li><b>Sprints</b><span>Structured sprints, and a code freeze two weeks before the showcase to polish the pitch and video.</span></li>
-          <li><b>Workflow</b><span>GitHub pull requests (60 of 184 were mine), with three Claude sessions in parallel, on Sonnet and Haiku to save tokens.</span></li>
+          <li><b>Sprints</b><span>Two weeks before the showcase, we stopped adding features and focused on refining. That left enough time to finish the video and polish the presentation, without an all-nighter.</span></li>
+          <li><b>Workflow</b><span>GitHub pull requests (60 of 184 were mine), with three Claude sessions in parallel. We messaged each other before editing the same parts.</span></li>
         </ul>
       </div>
-      <div class="subsection">
-        <h3>My 4 months</h3>
-        <ol class="timeline">
-          <li><span class="n">1</span><span class="t">Survey and stakeholder map</span></li>
-          <li><span class="n">2</span><span class="t">Defined the USP</span></li>
-          <li><span class="n">3</span><span class="t">Brand and UI system</span></li>
-          <li><span class="n">4</span><span class="t">Two quizzes, UT1</span></li>
-          <li><span class="n">5</span><span class="t">Built in sprints</span></li>
-          <li><span class="n">6</span><span class="t">UT2 and the fix list</span></li>
-          <li><span class="n">7</span><span class="t">Code freeze, then the pitch</span></li>
-        </ol>
-      </div>
-      <p class="statement">We shipped <span class="mark">without a single all-nighter</span>.</p>
     </div>
   </section>
 
@@ -394,9 +393,7 @@
       <div class="sheet ruled dog-ear">
         <span class="tape" aria-hidden="true"></span>
         <ul>
-          <li><b>Ideas</b><span>I used AI to get many design variations fast, and to push what a styling starting point could be, beyond a quiz.</span></li>
-          <li><b>Notes</b><span>AI summarised my earlier notes. I added what it missed, then wrote the solution myself.</span></li>
-          <li><b>Code</b><span>Sonnet for most work, Haiku for simple tasks, Opus for the hard ones: fixing the wall mechanism and the first layout-suggestion algorithm. I never had to buy extra tokens.</span></li>
+          <li><b>Code</b><span>I matched the Claude model to the task, from Haiku for simple work to Opus for the hardest, so I never had to buy extra tokens.</span></li>
           <li><b>Plan first</b><span>I asked for a plan before any code, and split the work so parallel sessions would not clash on the same files.</span></li>
           <li><b>Accessibility</b><span>AI gave me a first check. It was a starting point, not a sign-off.</span></li>
           <li><b>Plain words</b><span>AI wrote in stiff, jargon-heavy text, so I reread everything and asked for simpler language.</span></li>

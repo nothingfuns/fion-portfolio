@@ -11,7 +11,7 @@ const TAG_KIND: Record<string, string> = {
 const PROJECTS: { title: string; description: string; tags?: string[]; image: string | null; small?: string; color?: string; link: string | null }[] = [
   {
     title: 'ö.Space',
-    description: 'Planning a home with movable walls was hard to picture. As design lead and developer, I helped build a web app from floor plan to 3D walk-through to a priced order.',
+    description: "Walls that move give people many ways to plan a home. As product and design lead, and a developer, I helped turn those choices into a web app that's easier to think through.",
     tags: ['UX research', 'UI design', 'Front-end code', 'AI workflow'],
     image: 'assets/images/web/thumb-ospace.webp',
     small: 'assets/images/web/thumb-ospace-480.webp',
@@ -28,8 +28,8 @@ const PROJECTS: { title: string; description: string; tags?: string[]; image: st
     link: 'projects/firstdate.html'
   },
   {
-    title: 'Robot vs. Digital Feedback in the Classroom',
-    description: 'Shy students rarely speak up. We tested a robot that gives teachers live feedback from the room.',
+    title: 'Embodied Robotic Mediator',
+    description: "Teaching online, it's hard to tell if students are following. We built a flower robot that shows how attentive they are, and tested it against an on-screen version.",
     tags: ['UX research', 'Prototyping', 'Hardware', 'Usability testing'],
     image: 'assets/images/web/thumb-flowerRobot.webp',
     small: 'assets/images/web/thumb-flowerRobot-480.webp',
