@@ -12,13 +12,16 @@ const headTags = {
   name: 'head-tags',
   transformIndexHtml(html: string, ctx: { path: string }) {
     const title = html.match(/<title>(.*?)<\/title>/)![1];
+    // Same text as the page's own description, so every app shows one version.
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1]
+      ?? 'Fion — product designer who builds what I design: researched, tested and coded with AI.';
     const url = SITE + ctx.path.replace(/index\.html$/, '');
     return html.replace('</head>', `<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fion">
 <meta property="og:title" content="${title}">
-<meta property="og:description" content="Product designer who designs, codes and tests with AI.">
+<meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/og-image.jpg">
 <meta property="og:image:width" content="1200">
